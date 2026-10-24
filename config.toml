@@ -1,0 +1,25 @@
+[download]
+max_height = 720            # keep small for the old laptop
+delete_source_after = true  # free disk once clips are rendered
+
+[transcribe]
+model = "small"             # "base" is faster, "small" is more accurate
+compute_type = "int8"       # best speed on CPU
+language = ""               # "" = auto-detect, or "en"
+
+[moments]
+model = "claude-haiku-5-5"  # used only if ANTHROPIC_API_KEY is set
+clips_per_video = 6
+min_seconds = 20
+max_seconds = 60
+
+[render]
+layout = "blur"             # "blur" = full video on blurred bg, "crop" = center crop 9:16
+preset = "veryfast"
+crf = 23
+words_per_caption = 3
+hook_seconds = 3
+
+[channel]
+name = "Jsalphai"
+hashtags = ["#fyp", "#shorts", "#reels"]

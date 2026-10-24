@@ -1,0 +1,7 @@
+venv/
+work/
+output/
+done.json
+__pycache__/
+*.pyc
+.env

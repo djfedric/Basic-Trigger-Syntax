@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christina's Consignments — Concept Demo</title>
+<meta name="description" content="Concept prototype: shopping, consignor portal and admin dashboard for a luxury consignment boutique.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141210; --ink-2:#4a4540; --ink-3:#8a837b;
+  --paper:#faf7f2; --card:#ffffff; --line:#e8e1d6;
+  --gold:#a8834a; --gold-soft:#f3ead9; --ok:#2f7d5b; --ok-soft:#e3f2ea;
+  --warn:#b4632a; --warn-soft:#fbeadc; --danger:#a63d3d;
+  --radius:14px; --shadow:0 1px 2px rgba(20,18,16,.05),0 8px 24px rgba(20,18,16,.06);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.muted{color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;font-size:14px;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.block{width:100%;justify-content:center}
+.pill{font-family:var(--sans);display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--gold-soft);color:#7a5c2c;font-weight:500}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.grey{background:#efebe5;color:var(--ink-2)}
+
+/* demo bar */
+.demobar{background:var(--ink);color:#d9d2c7;font-size:12.5px}
+.demobar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:40px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.roles{display:flex;gap:4px;background:#2a2622;border-radius:999px;padding:3px}
+.roles button{border:0;background:transparent;color:#cfc7bb;padding:5px 12px;border-radius:999px;font-size:12.5px}
+.roles button.on{background:var(--gold);color:#fff}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1}
+.logo small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;color:var(--gold);margin-top:3px;font-weight:600}
+nav.main{display:flex;gap:22px;font-size:14px;color:var(--ink-2)}
+nav.main a:hover,nav.main a.on{color:var(--ink)}
+.hdr-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{position:relative;border:1px solid var(--line);background:var(--card);width:40px;height:40px;border-radius:999px;display:grid;place-items:center}
+.iconbtn .count[hidden]{display:none}
+.iconbtn .count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:10.5px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.burger{display:none}
+
+/* hero */
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02;margin:14px 0 18px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p.lead{font-size:17px;color:var(--ink-2);max-width:520px}
+.hero .ctas{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-art .ph{border-radius:var(--radius);aspect-ratio:3/4}
+.hero-art .ph:nth-child(2){margin-top:40px}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats b{font-family:var(--serif);font-size:30px;display:block;line-height:1}
+.stats span{font-size:12px;color:var(--ink-3)}
+
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:18px;padding-bottom:18px}
+.trust div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.trust b{display:block;color:var(--ink);font-size:13.5px}
+.trust .ico{font-size:20px;line-height:1;color:var(--gold)}
+
+section.block{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head h2{font-size:38px;margin-top:6px}
+
+/* product placeholder art */
+.ph{position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.92)}
+.ph .mono{font-family:var(--serif);font-size:44px;font-weight:600;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.15)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
+
+/* filters + grid */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 16px}
+.search input{border:0;outline:0;background:transparent;padding:12px 0;width:100%}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink-2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+select.chip{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.18s;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .ph{aspect-ratio:4/5}
+.card .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .brand{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.card .name{font-weight:500;font-size:14px;line-height:1.35}
+.card .price{margin-top:auto;padding-top:8px;display:flex;gap:8px;align-items:baseline}
+.card .price b{font-size:16px}
+.card .price s{color:var(--ink-3);font-size:13px}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.12em;padding:4px 8px;border-radius:6px;text-transform:uppercase}
+.tag.sale{background:var(--danger);color:#fff}
+.heart{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:999px;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.heart.on{color:var(--danger)}
+.empty{padding:50px;text-align:center;color:var(--ink-3);background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* alert band */
+.band{background:var(--ink);color:#efe9df;border-radius:22px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.band h2{font-size:36px;color:#fff}
+.band form{display:flex;gap:8px;flex-wrap:wrap}
+.band input,.band select{flex:1;min-width:150px;border:1px solid #3a352f;background:#211e1b;color:#fff;border-radius:999px;padding:12px 16px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.map{border-radius:var(--radius);min-height:260px;background:
+  linear-gradient(90deg,transparent 48%,#e3dccf 48%,#e3dccf 52%,transparent 52%),
+  linear-gradient(0deg,transparent 40%,#e3dccf 40%,#e3dccf 44%,transparent 44%),
+  linear-gradient(0deg,transparent 75%,#ece6db 75%,#ece6db 77%,transparent 77%),
+  linear-gradient(90deg,transparent 20%,#ece6db 20%,#ece6db 22%,transparent 22%),#f4efe6;
+  position:relative;border:1px solid var(--line)}
+.map .pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:12px;white-space:nowrap}
+.map .pin:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;margin-top:14px}
+
+/* item page */
+.item{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:36px 0 60px}
+.item .ph{aspect-ratio:1;border-radius:var(--radius)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs .ph{aspect-ratio:1;border-radius:10px}
+.thumbs .ph .mono{font-size:18px}
+.crumbs{font-size:13px;color:var(--ink-3);margin-bottom:12px}
+.item h1{font-size:44px;line-height:1.05;margin:6px 0 14px}
+.item .bigprice{font-size:26px;font-weight:600}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:14px;margin:20px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs dt{color:var(--ink-3)} .specs dd{margin:0}
+.auth{display:flex;gap:12px;background:var(--gold-soft);border-radius:12px;padding:14px;font-size:13.5px;margin-top:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,18,16,.4);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.drawer .list{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.line .ph{width:64px;height:64px;border-radius:10px}.line .ph .mono{font-size:16px}
+.drawer footer{padding:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.paybtn{background:#000;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:600}
+.row{display:flex;justify-content:space-between;font-size:14px}
+
+/* toast */
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* dashboards */
+.dash{padding:30px 0 60px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.dash-head h1{font-size:40px;margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.kpi span{font-size:12.5px;color:var(--ink-3)}
+.kpi b{display:block;font-family:var(--serif);font-size:34px;line-height:1.1;margin-top:4px}
+.kpi small{font-size:12px;color:var(--ok)}
+.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.cols>div{display:flex;flex-direction:column;gap:18px}
+.panel h3{font-size:24px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:500;color:var(--ink-3);font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid #f1ece4;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+.feed{display:flex;flex-direction:column;gap:12px;font-size:13.5px}
+.feed div{display:flex;gap:10px}
+.feed .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+.form{display:grid;gap:12px}
+.form label{font-size:12.5px;color:var(--ink-2);display:grid;gap:5px}
+.form input,.form select,.form textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;outline:0}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--ink-3);font-size:13px;background:#fdfbf8}
+.bar{height:8px;background:#efe9df;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.sec-list{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.sec-list div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+/* consign page */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step b{font-family:var(--serif);font-size:34px;color:var(--gold);display:block;line-height:1}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.calc input[type=range]{width:100%;accent-color:var(--gold)}
+.calc .out{font-family:var(--serif);font-size:56px;line-height:1}
+
+footer.site{border-top:1px solid var(--line);background:var(--card);margin-top:20px}
+footer.site .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;padding-top:40px;padding-bottom:30px;font-size:14px}
+footer.site h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;font-weight:600}
+footer.site a{display:block;color:var(--ink-2);margin-bottom:6px}
+.legal{border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.legal .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:18px}
+
+@media (max-width:960px){
+  .hero,.visit,.cols,.band,.calc,.item{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .kpis,.steps,.trust .wrap{grid-template-columns:repeat(2,1fr)}
+  footer.site .wrap{grid-template-columns:1fr 1fr}
+  nav.main{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}
+  nav.main.open{display:flex}
+  .burger{display:grid}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .grid{gap:12px}
+  .card .body{padding:10px}
+  .band{padding:26px}
+  .item h1{font-size:34px}
+  .actions,.form .two{grid-template-columns:1fr}
+  .demobar .label{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demobar">
+  <div class="wrap">
+    <span class="label">✦ Concept prototype — view as:</span>
+    <div class="roles" role="tablist" aria-label="Demo role">
+      <button data-role="shop" class="on">Shopper</button>
+      <button data-role="portal">Consignor</button>
+      <button data-role="admin">Owner / Admin</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#/" class="logo">Christina's<small>CONSIGNMENTS</small></a>
+    <nav class="main" id="nav">
+      <a href="#/shop">Shop</a>
+      <a href="#/shop?f=new">New arrivals</a>
+      <a href="#/shop?f=sale">Sale</a>
+      <a href="#/consign">Sell with us</a>
+      <a href="#/visit">Visit</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="iconbtn" href="#/shop?f=saved" title="Wishlist" aria-label="Wishlist">♡<span class="count" id="wcount" hidden></span></a>
+      <button class="iconbtn" id="bagbtn" title="Bag" aria-label="Shopping bag">👜<span class="count" id="bcount" hidden></span></button>
+      <button class="iconbtn burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <div class="logo">Christina's<small>CONSIGNMENTS</small></div>
+      <p class="muted" style="max-width:320px">Authenticated designer resale. Every piece hand-selected, inspected and guaranteed.</p>
+    </div>
+    <div><h4>Shop</h4><a href="#/shop?f=new">New arrivals</a><a href="#/shop?c=Handbags">Handbags</a><a href="#/shop?c=Shoes">Shoes</a><a href="#/shop?f=sale">Sale</a></div>
+    <div><h4>Sell</h4><a href="#/consign">How consigning works</a><a href="#/consign">Book a drop-off</a><a href="#" data-role-link="portal">Consignor login</a></div>
+    <div><h4>Visit</h4><a href="#/visit">Hours &amp; directions</a><a href="tel:2488822833">(248) 882-2833</a><a href="#/visit">Instagram · Facebook</a></div>
+  </div>
+  <div class="legal"><div class="wrap"><span>© 2026 Christina's Consignments · Concept demo with sample data and prices</span><span>Privacy · Terms · Consignor agreement · Accessibility</span></div></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- sample data (names from the public listing, prices are SAMPLE) ---------- */
+const PALETTE = {Hermès:["#c7792f","#9b5a20"],Chanel:["#2b2b2b","#555"],Gucci:["#2f5d46","#1e3d2e"],"Louis Vuitton":["#7a5634","#5a3d22"],Louboutin:["#9e2b2b","#6e1c1c"],"Bottega Veneta":["#6b2a3a","#4a1c28"],Ferragamo:["#3b4a63","#26324a"],Prada:["#5b5b66","#3e3e48"],"Cynthia Richard":["#c7738f","#9c4f6a"]};
+const INITIALS = {Hermès:"H",Chanel:"CC",Gucci:"GG","Louis Vuitton":"LV",Louboutin:"CL","Bottega Veneta":"BV",Ferragamo:"SF",Prada:"P","Cynthia Richard":"CR"};
+let ITEMS = [
+ {id:"1388-045",brand:"Hermès",name:"Picotin Lock 18 in Etoupe",cat:"Handbags",price:3450,was:null,cond:"Excellent",isNew:true,consignor:"1388",days:2},
+ {id:"1388-047",brand:"Gucci",name:"Blue Leather Wallet on Chain",cat:"Handbags",price:895,was:null,cond:"Very good",isNew:true,consignor:"1388",days:3},
+ {id:"1388-048",brand:"Gucci",name:"Ophidia Small Top Handle Tote",cat:"Handbags",price:1350,was:null,cond:"Excellent",isNew:true,consignor:"1388",days:3},
+ {id:"1388-049",brand:"Gucci",name:"Jumbo GG Mini Tote in Lilac",cat:"Handbags",price:1195,was:null,cond:"Like new",isNew:true,consignor:"1388",days:4},
+ {id:"1780-002",brand:"Chanel",name:"Boy Bag in Green Caviar",cat:"Handbags",price:4200,was:null,cond:"Excellent",isNew:true,consignor:"1780",days:1,featured:true},
+ {id:"219-008",brand:"Cynthia Richard",name:"x Robin Hiers LOVE Sneaker",cat:"Shoes",price:450,was:null,cond:"Like new",isNew:true,consignor:"219",days:5},
+ {id:"219-009",brand:"Gucci",name:"Tan Leather Elasticized Ankle Boots",cat:"Shoes",price:525,was:650,cond:"Very good",isNew:false,consignor:"219",days:38},
+ {id:"219-010",brand:"Louboutin",name:"Black Platform Peep-Toe Pumps",cat:"Shoes",price:395,was:495,cond:"Very good",isNew:false,consignor:"219",days:44},
+ {id:"1796-001",brand:"Gucci",name:"Pink GG Marmont Shoulder Bag",cat:"Handbags",price:1150,was:null,cond:"Excellent",isNew:true,consignor:"1796",days:0},
+ {id:"1796-002",brand:"Louis Vuitton",name:"Maida Hobo in Damier Ebène",cat:"Handbags",price:780,was:null,cond:"Good",isNew:true,consignor:"1796",days:0},
+ {id:"1796-003",brand:"Chanel",name:"Mademoiselle Flap Bag",cat:"Handbags",price:2350,was:null,cond:"Very good",isNew:true,consignor:"1796",days:1},
+ {id:"1796-004",brand:"Louis Vuitton",name:"Alma PM in Monogram",cat:"Handbags",price:1050,was:null,cond:"Very good",isNew:true,consignor:"1796",days:1},
+ {id:"1501-011",brand:"Hermès",name:"Evelyne TPM 16 in Gold",cat:"Handbags",price:2650,was:null,cond:"Excellent",isNew:true,consignor:"1501",days:2},
+ {id:"1501-012",brand:"Hermès",name:"Twilly Silk Scarf, Beige & Orange",cat:"Accessories",price:210,was:null,cond:"Like new",isNew:false,consignor:"1501",days:21},
+ {id:"1501-013",brand:"Ferragamo",name:"Black Belt with Gold Gancini Buckle",cat:"Accessories",price:245,was:310,cond:"Very good",isNew:false,consignor:"1501",days:52},
+ {id:"1622-004",brand:"Bottega Veneta",name:"Roma Bag in Burgundy Intrecciato",cat:"Handbags",price:1480,was:1750,cond:"Excellent",isNew:false,consignor:"1622",days:47},
+];
+const CONSIGNOR = {id:"1388",name:"Jennifer M.",split:.6};
+
+/* ---------- storage (best effort) ---------- */
+const store = {
+  get(k,d){try{const v=localStorage.getItem("cc_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("cc_"+k,JSON.stringify(v))}catch(e){}}
+};
+let wish = new Set(store.get("wish",[]));
+let bag = store.get("bag",[]);
+const added = store.get("added",[]); ITEMS = added.concat(ITEMS);
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const money = n => "$" + Number(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId = id => ITEMS.find(i => i.id === id);
+function art(item, cls=""){
+  const [a,b] = PALETTE[item.brand] || ["#8a7a66","#5e5244"];
+  const seed = item.id.split("").reduce((s,c)=>s+c.charCodeAt(0),0);
+  return `<div class="ph ${cls}" style="background:linear-gradient(${135+seed%60}deg,${a},${b})" role="img" aria-label="${esc(item.brand+' '+item.name)}">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M30 38 Q30 18 50 18 Q70 18 70 38" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="18" y="38" width="64" height="46" rx="6" fill="#fff"/></svg>
+    <span class="mono">${INITIALS[item.brand]||"✦"}</span></div>`;
+}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+function counts(){
+  const w=$("#wcount"),b=$("#bcount");
+  w.hidden=!wish.size;w.textContent=wish.size;b.hidden=!bag.length;b.textContent=bag.length;
+}
+function card(i){
+  return `<article class="card">
+    <a href="#/item/${i.id}" style="position:relative;display:block">${art(i)}
+      ${i.was?'<span class="tag sale">Sale</span>':i.isNew?'<span class="tag">Just in</span>':''}
+    </a>
+    <button class="heart ${wish.has(i.id)?"on":""}" data-wish="${i.id}" aria-label="Save ${esc(i.name)}" style="position:absolute">${wish.has(i.id)?"♥":"♡"}</button>
+    <a href="#/item/${i.id}" class="body">
+      <span class="brand">${esc(i.brand)}</span>
+      <span class="name">${esc(i.name)}</span>
+      <span class="price"><b>${money(i.price)}</b>${i.was?`<s>${money(i.was)}</s>`:""}</span>
+    </a></article>`;
+}
+function grid(list){return list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty">Nothing here yet — set an alert and we'll text you when it arrives.</div>`}
+
+/* ---------- views ---------- */
+function viewHome(){
+  const fresh = ITEMS.filter(i=>i.isNew).slice(0,8);
+  const f = ITEMS.find(i=>i.featured)||ITEMS[0];
+  return `
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Authenticated designer resale · Michigan</span>
+      <h1>Luxury, <em>loved again.</em></h1>
+      <p class="lead">Hermès, Chanel, Gucci and Louis Vuitton — inspected, authenticated and priced to sell. Shop online, reserve in seconds, pick up in store or have it shipped.</p>
+      <div class="ctas"><a class="btn" href="#/shop?f=new">Shop new arrivals</a><a class="btn ghost" href="#/consign">Sell your pieces</a></div>
+      <div class="stats"><div><b>1,381</b><span>pieces in store</span></div><div><b>109</b><span>new this week</span></div><div><b>4.9★</b><span>sample rating</span></div></div>
+    </div>
+    <div class="hero-art">${art(f)}${art(ITEMS[0])}</div>
+  </div>
+  <div class="trust"><div class="wrap">
+    <div><span class="ico">✓</span><span><b>Authenticity guaranteed</b>Every piece expert-inspected</span></div>
+    <div><span class="ico">◷</span><span><b>Reserve online</b>Hold any item for 48 hours</span></div>
+    <div><span class="ico">⇄</span><span><b>Ship or pick up</b>Insured shipping nationwide</span></div>
+    <div><span class="ico">✦</span><span><b>Sell with us</b>Earn up to 60% per sale</span></div>
+  </div></div>
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Just in</span><h2>New arrivals</h2></div><a class="btn ghost sm" href="#/shop?f=new">View all →</a></div>
+    ${grid(fresh)}
+  </div></section>
+  <section class="block" style="padding-top:0"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Shop by designer</span><h2>The houses we love</h2></div></div>
+    <div class="toolbar">${Object.keys(PALETTE).map(b=>`<a class="chip" href="#/shop?b=${encodeURIComponent(b)}">${b}</a>`).join("")}</div>
+  </div></section>
+  <section class="block" style="padding-top:0"><div class="wrap">${alertBand()}</div></section>
+  <section class="block" style="padding-top:0"><div class="wrap">${visitBlock()}</div></section>`;
+}
+function alertBand(){
+  return `<div class="band"><div><span class="eyebrow">Never miss a find</span><h2>Get a text the moment your bag arrives.</h2><p style="color:#bdb5a9">Tell us the designer and style you're hunting. We'll alert you before it hits the floor.</p></div>
+  <form id="alertform"><select aria-label="Designer">${Object.keys(PALETTE).map(b=>`<option>${b}</option>`).join("")}</select><input required type="tel" placeholder="Mobile number" aria-label="Mobile number"><button class="btn gold">Notify me</button></form></div>`;
+}
+function visitBlock(){
+  return `<div class="visit"><div class="panel"><span class="eyebrow">Visit the boutique</span><h2 style="font-size:34px;margin:6px 0 4px">Come see the whole floor</h2>
+    <p class="muted">Address placeholder · Metro Detroit, MI</p>
+    <div class="hours"><b>Mon–Fri</b><span>10:00 – 6:00</span><b>Saturday</b><span>10:00 – 5:00</span><b>Sunday</b><span>Closed</span></div>
+    <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><a class="btn sm" href="tel:2488822833">Call (248) 882-2833</a><a class="btn ghost sm" href="sms:2488822833">Text us</a><a class="btn ghost sm" href="#/visit">Directions</a></div></div>
+    <div class="map"><span class="pin">Christina's Consignments</span></div></div>`;
+}
+function viewShop(q){
+  const f=q.get("f"),c=q.get("c"),b=q.get("b"),s=(q.get("s")||"").toLowerCase(),sort=q.get("sort")||"new";
+  let list=ITEMS.filter(i=>(!f||(f==="new"&&i.isNew)||(f==="sale"&&i.was)||(f==="saved"&&wish.has(i.id)))&&(!c||i.cat===c)&&(!b||i.brand===b)&&(!s||(i.brand+" "+i.name).toLowerCase().includes(s)));
+  if(sort==="low")list.sort((x,y)=>x.price-y.price); if(sort==="high")list.sort((x,y)=>y.price-x.price); if(sort==="new")list.sort((x,y)=>x.days-y.days);
+  const title=f==="new"?"New arrivals":f==="sale"?"On sale":f==="saved"?"Your wishlist":b||c||"Shop all";
+  const link=(k,v)=>{const n=new URLSearchParams(q);v?n.set(k,v):n.delete(k);return "#/shop?"+n};
+  return `<section class="block" style="padding-top:36px"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">${list.length} pieces</span><h2>${esc(title)}</h2></div></div>
+    <div class="toolbar">
+      <form class="search" id="searchform"><span>⌕</span><input name="s" value="${esc(q.get("s")||"")}" placeholder="Search Hermès Picotin, Chanel flap, size 38…" aria-label="Search"></form>
+      ${["Handbags","Shoes","Accessories"].map(x=>`<a class="chip ${c===x?"on":""}" href="${link("c",c===x?"":x)}">${x}</a>`).join("")}
+      <a class="chip ${f==="sale"?"on":""}" href="${link("f",f==="sale"?"":"sale")}">On sale</a>
+      <select class="chip" id="sort" aria-label="Sort"><option value="new" ${sort==="new"?"selected":""}>Newest</option><option value="low" ${sort==="low"?"selected":""}>Price: low to high</option><option value="high" ${sort==="high"?"selected":""}>Price: high to low</option></select>
+    </div>
+    ${grid(list)}
+  </div></section>`;
+}
+function viewItem(id){
+  const i=byId(id); if(!i) return `<div class="wrap"><div class="empty" style="margin:60px 0">This piece has found a new home. <a href="#/shop" style="text-decoration:underline">Keep browsing</a></div></div>`;
+  const similar=ITEMS.filter(x=>x.id!==i.id&&(x.brand===i.brand||x.cat===i.cat)).slice(0,4);
+  return `<div class="wrap"><div class="item">
+    <div>${art(i)}<div class="thumbs">${art(i)}${art(i)}${art(i)}${art(i)}</div></div>
+    <div>
+      <div class="crumbs"><a href="#/shop">Shop</a> / <a href="#/shop?b=${encodeURIComponent(i.brand)}">${esc(i.brand)}</a></div>
+      <span class="eyebrow">${esc(i.brand)}</span>
+      <h1>${esc(i.name)}</h1>
+      <div style="display:flex;gap:12px;align-items:baseline"><span class="bigprice">${money(i.price)}</span>${i.was?`<s class="muted">${money(i.was)}</s><span class="pill warn">Price drop</span>`:""}</div>
+      <p class="muted" style="margin:6px 0 0">or 4 payments of ${money(Math.round(i.price/4))} · In store now · <span style="color:var(--ok)">● Available</span></p>
+      <div class="actions"><button class="btn block" data-add="${i.id}">Add to bag</button><button class="btn ghost block" data-reserve="${i.id}">Reserve for 48 hrs</button></div>
+      <button class="btn ghost block" style="margin-top:10px" data-wish="${i.id}">${wish.has(i.id)?"♥ Saved":"♡ Save to wishlist"}</button>
+      <div class="auth"><span style="font-size:20px;color:var(--gold)">✓</span><span><b>Authenticity guaranteed.</b> Inspected in-house and verified by a third-party authenticator. Full refund if it's ever proven inauthentic.</span></div>
+      <dl class="specs"><dt>Condition</dt><dd>${esc(i.cond)}</dd><dt>Category</dt><dd>${esc(i.cat)}</dd><dt>Item no.</dt><dd>${esc(i.id)}</dd><dt>Includes</dt><dd>Dust bag · Authenticity card (sample)</dd><dt>Delivery</dt><dd>Free in-store pickup · Insured shipping $25</dd></dl>
+      <p class="muted" style="font-size:13.5px">Questions? <a href="sms:2488822833" style="text-decoration:underline">Text us</a> and we'll send extra photos or a video.</p>
+    </div></div>
+    <div class="sec-head"><div><span class="eyebrow">You might also love</span><h2>Similar pieces</h2></div></div>
+    ${grid(similar)}<div style="height:50px"></div></div>`;
+}
+function viewConsign(){
+  return `<section class="block"><div class="wrap">
+    <span class="eyebrow">Sell with Christina's</span>
+    <h1 style="font-size:clamp(38px,5vw,58px);margin:10px 0 12px;max-width:760px">Turn your closet into cash — we do the work.</h1>
+    <p class="muted" style="max-width:620px;font-size:16px">We photograph, price, authenticate and sell your designer pieces in store and online. Track every item and get paid from your own consignor dashboard.</p>
+    <div class="steps" style="margin-top:30px">
+      <div class="step"><b>1</b><h3>Submit photos</h3><p class="muted">Send a few pictures. We reply within 24 hours.</p></div>
+      <div class="step"><b>2</b><h3>Book a drop-off</h3><p class="muted">Choose a time online. No waiting in line.</p></div>
+      <div class="step"><b>3</b><h3>We sell it</h3><p class="muted">Listed in store, online and on Instagram.</p></div>
+      <div class="step"><b>4</b><h3>Get paid</h3><p class="muted">Direct deposit, check or store credit (+10% bonus).</p></div>
+    </div>
+  </div></section>
+  <section class="block" style="padding-top:0"><div class="wrap"><div class="panel calc">
+    <div><span class="eyebrow">Earnings calculator</span><h2 style="font-size:32px;margin:6px 0 16px">What could you earn?</h2>
+      <label class="muted" for="calc">Expected selling price: <b id="calcv" style="color:var(--ink)">$1,500</b></label>
+      <input type="range" id="calc" min="100" max="6000" step="50" value="1500"><p class="muted" style="font-size:13px">Sample split: 60% to you on items over $500, 50% below. Final terms set by the store.</p></div>
+    <div style="text-align:center"><span class="muted">You'd receive about</span><div class="out" id="calco">$900</div><span class="muted" id="calcc">or $990 in store credit</span></div>
+  </div></div></section>
+  <section class="block" style="padding-top:0"><div class="wrap"><div class="cols">
+    <div class="panel"><h3>Start your consignment</h3>
+      <form class="form" id="consignform">
+        <div class="two"><label>Your name<input required placeholder="Full name"></label><label>Mobile<input required type="tel" placeholder="(248) 555-0100"></label></div>
+        <div class="two"><label>Designer<select>${Object.keys(PALETTE).map(b=>`<option>${b}</option>`).join("")}<option>Other</option></select></label><label>Item type<select><option>Handbag</option><option>Shoes</option><option>Accessory</option><option>Jewelry</option></select></label></div>
+        <label>Describe the item<textarea rows="3" placeholder="Model, color, size, condition, receipts or dust bag…"></textarea></label>
+        <div class="drop">📷 Drag photos here or tap to upload (demo)</div>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" required> I agree to the consignor agreement</label>
+        <button class="btn">Submit for review</button>
+      </form></div>
+    <div class="panel"><h3>What we accept</h3><div class="feed">
+      <div><span class="dot"></span>Designer handbags, shoes, belts, scarves and small leather goods</div>
+      <div><span class="dot"></span>Excellent to good condition, authentic only</div>
+      <div><span class="dot"></span>Items listed for 90 days with automatic price drops at 30 and 60 days</div>
+      <div><span class="dot"></span>Unsold items: pick up, extend or donate — your choice</div>
+    </div><a class="btn ghost block" style="margin-top:20px" href="#" data-role-link="portal">Already consigning? Log in →</a></div>
+  </div></div></section>`;
+}
+function viewVisit(){return `<section class="block"><div class="wrap">${visitBlock()}</div></section><section class="block" style="padding-top:0"><div class="wrap">${alertBand()}</div></section>`}
+
+function viewPortal(){
+  const mine=ITEMS.filter(i=>i.consignor===CONSIGNOR.id);
+  const sold=[{n:"Louis Vuitton Neverfull MM",p:1150,d:"Nov 28"},{n:"Chanel Ballet Flats 38",p:420,d:"Nov 21"},{n:"Gucci Horsebit Loafers",p:390,d:"Nov 12"}];
+  const earned=sold.reduce((s,x)=>s+x.p*CONSIGNOR.split,0);
+  return `<div class="wrap dash">
+    <div class="dash-head"><div><span class="eyebrow">Consignor portal · #${CONSIGNOR.id}</span><h1>Welcome back, ${CONSIGNOR.name.split(" ")[0]}</h1></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn ghost sm" href="#/consign">+ Submit new items</a><button class="btn gold sm" id="payout">Request payout</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Available balance</span><b>${money(earned)}</b><small>Ready to pay out</small></div>
+      <div class="kpi"><span>Items on the floor</span><b>${mine.length}</b><small>${mine.filter(i=>i.isNew).length} added this week</small></div>
+      <div class="kpi"><span>Sold this year</span><b>23</b><small>▲ 18% vs last year</small></div>
+      <div class="kpi"><span>Lifetime earnings</span><b>$14,820</b><small>Since 2022</small></div>
+    </div>
+    <div class="cols"><div>
+      <div class="panel"><h3>My items</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Price</th><th>You earn</th><th>Status</th><th>Next price drop</th></tr></thead><tbody>
+      ${mine.map(i=>`<tr><td><b>${esc(i.brand)}</b><br><span class="muted">${esc(i.name)}</span></td><td>${money(i.price)}</td><td>${money(Math.round(i.price*CONSIGNOR.split))}</td><td>${i.id==="1388-048"?'<span class="pill warn">On hold</span>':'<span class="pill ok">Listed</span>'}</td><td class="muted">${30-i.days} days</td></tr>`).join("")}
+      </tbody></table></div></div>
+      <div class="panel"><h3>Recently sold</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Sold for</th><th>Your share</th><th>Date</th></tr></thead><tbody>
+      ${sold.map(s=>`<tr><td>${s.n}</td><td>${money(s.p)}</td><td><b>${money(s.p*CONSIGNOR.split)}</b></td><td class="muted">${s.d}</td></tr>`).join("")}</tbody></table></div></div>
+    </div><div>
+      <div class="panel"><h3>Notifications</h3><div class="feed">
+        <div><span class="dot"></span><span><b>Sold!</b> Louis Vuitton Neverfull MM — $690 added to your balance.</span></div>
+        <div><span class="dot"></span><span>A shopper reserved your <b>Gucci Ophidia Tote</b>.</span></div>
+        <div><span class="dot"></span><span>Your <b>Hermès Picotin</b> has 14 saves — it's trending.</span></div>
+        <div><span class="dot" style="background:var(--warn)"></span><span>2 items reach 90 days on Dec 20 — choose pick up, extend or donate.</span></div>
+      </div></div>
+      <div class="panel"><h3>Payout method</h3>
+        <div class="sec-list"><div><span>Direct deposit · Bank ••4821</span><span class="pill ok">Default</span></div><div><span>Store credit</span><span class="pill">+10% bonus</span></div><div><span>Check by mail</span><span class="pill grey">Available</span></div></div>
+        <p class="muted" style="font-size:12.5px;margin-top:14px">🔒 Bank details are held by the payment provider, never stored on this site. Year-end tax statement available in January.</p></div>
+    </div></div></div>`;
+}
+function viewAdmin(){
+  const week=[3200,4100,2800,5200,4700,6900,5400], max=Math.max(...week);
+  const pts=week.map((v,k)=>`${k*50+10},${130-v/max*110}`).join(" ");
+  const stale=ITEMS.filter(i=>i.days>35);
+  return `<div class="wrap dash">
+    <div class="dash-head"><div><span class="eyebrow">Owner dashboard · sample data</span><h1>Good morning, Christina</h1></div><span class="pill ok">● Store open · 3 staff on shift</span></div>
+    <div class="kpis">
+      <div class="kpi"><span>Sales this week</span><b>$32,300</b><small>▲ 22% vs last week</small></div>
+      <div class="kpi"><span>Online reservations</span><b>41</b><small>▲ new channel</small></div>
+      <div class="kpi"><span>Items in stock</span><b>${(1381+added.length).toLocaleString()}</b><small>109 added this week</small></div>
+      <div class="kpi"><span>Owed to consignors</span><b>$18,940</b><small>Next payout run: Dec 15</small></div>
+    </div>
+    <div class="cols"><div>
+      <div class="panel"><h3>Sales — last 7 days</h3>
+        <svg viewBox="0 0 320 140" style="width:100%;height:auto" role="img" aria-label="Sales trend rising over the week">
+          <polyline points="${pts} 310,130 10,130" fill="#f3ead9" stroke="none"/><polyline points="${pts}" fill="none" stroke="#a8834a" stroke-width="2.5" stroke-linejoin="round"/>
+          ${week.map((v,k)=>`<circle cx="${k*50+10}" cy="${130-v/max*110}" r="3.5" fill="#a8834a"/>`).join("")}
+          ${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,k)=>`<text x="${k*50+10}" y="139" font-size="8" text-anchor="middle" fill="#8a837b">${d}</text>`).join("")}
+        </svg>
+        <div style="display:grid;gap:10px;margin-top:10px;font-size:13px">
+          <div>In store <span class="muted">· 64%</span><div class="bar"><i style="width:64%"></i></div></div>
+          <div>Online checkout <span class="muted">· 24%</span><div class="bar"><i style="width:24%"></i></div></div>
+          <div>Reserve &amp; pick up <span class="muted">· 12%</span><div class="bar"><i style="width:12%"></i></div></div>
+        </div></div>
+      <div class="panel"><h3>Quick intake <span class="pill" style="vertical-align:middle">Goes live instantly</span></h3>
+        <form class="form" id="intake">
+          <div class="two"><label>Designer<select name="brand">${Object.keys(PALETTE).map(b=>`<option>${b}</option>`).join("")}</select></label><label>Category<select name="cat"><option>Handbags</option><option>Shoes</option><option>Accessories</option></select></label></div>
+          <label>Item name<input name="name" required placeholder="e.g. Classic Flap Medium in Black Caviar"></label>
+          <div class="two"><label>Price ($)<input name="price" type="number" min="1" required placeholder="3800"></label><label>Consignor #<input name="cons" required placeholder="1388"></label></div>
+          <div class="drop">📷 Snap photos from your phone — AI writes the description (demo)</div>
+          <button class="btn">Add to inventory &amp; website</button>
+        </form></div>
+    </div><div>
+      <div class="panel"><h3>Needs your attention</h3><div class="feed">
+        <div><span class="dot"></span><span><b>6 consignment requests</b> waiting for review</span></div>
+        <div><span class="dot"></span><span><b>4 reservations</b> to pull for pickup today</span></div>
+        <div><span class="dot" style="background:var(--warn)"></span><span><b>${stale.length} items</b> over 35 days — suggested 15% markdown</span></div>
+        <div><span class="dot"></span><span><b>12 shoppers</b> waiting for a Hermès alert</span></div>
+      </div></div>
+      <div class="panel"><h3>Slow movers</h3><table><tbody>${stale.map(i=>`<tr><td>${esc(i.brand)}<br><span class="muted">${i.days} days</span></td><td style="text-align:right"><button class="btn ghost sm" data-markdown="${i.id}">−15%</button></td></tr>`).join("")}</tbody></table></div>
+      <div class="panel"><h3>Security</h3><div class="sec-list">
+        <div><span>Two-step login for all staff</span><span class="pill ok">On</span></div>
+        <div><span>Card data handled by payment provider</span><span class="pill ok">Compliant</span></div>
+        <div><span>Nightly backups</span><span class="pill ok">Last: 2:00 AM</span></div>
+        <div><span>Staff permissions</span><span class="pill grey">3 roles</span></div>
+        <div><span>Audit log</span><span class="pill grey">Every change tracked</span></div>
+      </div></div>
+    </div></div></div>`;
+}
+
+/* ---------- bag drawer ---------- */
+function renderBag(step){
+  const d=$("#drawer"), items=bag.map(byId).filter(Boolean), total=items.reduce((s,i)=>s+i.price,0);
+  if(step==="done"){d.innerHTML=`<header><h3 style="font-size:26px">Thank you!</h3><button class="iconbtn" data-close>✕</button></header><div class="list" style="text-align:center;justify-content:center"><div style="font-size:48px;color:var(--ok)">✓</div><h3 style="font-size:28px">Order confirmed</h3><p class="muted">Receipt sent by text and email. The consignor just got a "Sold!" notification and their balance updated automatically.</p><button class="btn" data-close>Keep shopping</button></div>`;return}
+  d.innerHTML=`<header><h3 style="font-size:26px">Your bag (${items.length})</h3><button class="iconbtn" data-close aria-label="Close">✕</button></header>
+  <div class="list">${items.length?items.map(i=>`<div class="line">${art(i)}<div><span class="muted" style="font-size:12px">${esc(i.brand)}</span><div style="font-size:14px">${esc(i.name)}</div><button data-remove="${i.id}" style="border:0;background:none;padding:0;color:var(--ink-3);font-size:12.5px;text-decoration:underline">Remove</button></div><b>${money(i.price)}</b></div>`).join(""):'<div class="empty">Your bag is empty.</div>'}</div>
+  ${items.length?`<footer><div class="row"><span>Subtotal</span><b>${money(total)}</b></div><div class="row muted"><span>Pickup in store</span><span>Free</span></div>
+  <button class="paybtn" data-checkout> Pay</button><button class="btn block" data-checkout>Checkout</button><p class="muted" style="font-size:12px;text-align:center;margin:0">🔒 Secure checkout · Authenticity guaranteed · Pay in 4 available</p></footer>`:""}`;
+}
+function openBag(){renderBag();$("#drawer").classList.add("on");$("#scrim").classList.add("on")}
+function closeBag(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1)||"/", [path,qs]=h.split("?"), q=new URLSearchParams(qs||""), parts=path.split("/").filter(Boolean);
+  const app=$("#app"); let html, role="shop";
+  if(parts[0]==="shop")html=viewShop(q);
+  else if(parts[0]==="item")html=viewItem(parts[1]);
+  else if(parts[0]==="consign")html=viewConsign();
+  else if(parts[0]==="visit")html=viewVisit();
+  else if(parts[0]==="portal"){html=viewPortal();role="portal"}
+  else if(parts[0]==="admin"){html=viewAdmin();role="admin"}
+  else html=viewHome();
+  app.innerHTML=html;
+  document.querySelectorAll(".roles button").forEach(b=>b.classList.toggle("on",b.dataset.role===role));
+  document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+  $("#nav").classList.remove("open");
+  counts(); window.scrollTo(0,0); bindView();
+}
+function bindView(){
+  const sf=$("#searchform"); if(sf) sf.onsubmit=e=>{e.preventDefault();const q=new URLSearchParams(location.hash.split("?")[1]||"");const v=sf.s.value.trim();v?q.set("s",v):q.delete("s");location.hash="#/shop?"+q};
+  const so=$("#sort"); if(so) so.onchange=()=>{const q=new URLSearchParams(location.hash.split("?")[1]||"");q.set("sort",so.value);location.hash="#/shop?"+q};
+  const af=$("#alertform"); if(af) af.onsubmit=e=>{e.preventDefault();toast(`Alert set — we'll text you when ${af.querySelector("select").value} arrives.`);af.reset()};
+  const cf=$("#consignform"); if(cf) cf.onsubmit=e=>{e.preventDefault();toast("Submitted! Christina's team will reply within 24 hours.");cf.reset()};
+  const c=$("#calc"); if(c){const upd=()=>{const v=+c.value,r=v>=500?.6:.5,o=Math.round(v*r);$("#calcv").textContent=money(v);$("#calco").textContent=money(o);$("#calcc").textContent=`or ${money(Math.round(o*1.1))} in store credit`};c.oninput=upd;upd()}
+  const po=$("#payout"); if(po) po.onclick=()=>toast("Payout requested — funds arrive by direct deposit in 1–2 business days.");
+  const it=$("#intake"); if(it) it.onsubmit=e=>{e.preventDefault();const f=new FormData(it);const n={id:`${f.get("cons")}-${String(Math.floor(Math.random()*900)+100)}`,brand:f.get("brand"),name:f.get("name"),cat:f.get("cat"),price:+f.get("price"),was:null,cond:"Excellent",isNew:true,consignor:String(f.get("cons")),days:0};ITEMS.unshift(n);added.unshift(n);store.set("added",added.slice(0,20));toast("Added! It's live on the website now — switch to Shopper to see it.");it.reset()};
+}
+
+/* ---------- global events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-wish],[data-add],[data-reserve],[data-remove],[data-checkout],[data-close],[data-markdown],[data-role],[data-role-link]");
+  if(!t)return;
+  if(t.dataset.wish){e.preventDefault();const id=t.dataset.wish;wish.has(id)?wish.delete(id):wish.add(id);store.set("wish",[...wish]);toast(wish.has(id)?"Saved — we'll tell you if the price drops.":"Removed from wishlist");route();return}
+  if(t.dataset.add){if(!bag.includes(t.dataset.add))bag.push(t.dataset.add);store.set("bag",bag);counts();openBag();return}
+  if(t.dataset.reserve){toast("Reserved for 48 hours — pay a $50 deposit at checkout or in store.");return}
+  if(t.dataset.remove){bag=bag.filter(x=>x!==t.dataset.remove);store.set("bag",bag);counts();renderBag();return}
+  if(t.hasAttribute("data-checkout")){bag=[];store.set("bag",bag);counts();renderBag("done");return}
+  if(t.hasAttribute("data-close")){closeBag();return}
+  if(t.dataset.markdown){const i=byId(t.dataset.markdown);if(i){i.was=i.was||i.price;i.price=Math.round(i.price*.85);i.days=0;toast(`${i.brand} marked down to ${money(i.price)} · shoppers who saved it get notified.`);route()}return}
+  if(t.dataset.role){location.hash=t.dataset.role==="shop"?"#/":"#/"+t.dataset.role;return}
+  if(t.dataset.roleLink){e.preventDefault();location.hash="#/"+t.dataset.roleLink}
+});
+$("#bagbtn").onclick=openBag; $("#scrim").onclick=closeBag;
+$("#burger").onclick=()=>$("#nav").classList.toggle("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBag()});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

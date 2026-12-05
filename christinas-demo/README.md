@@ -1,21 +1,28 @@
-# Christina's Consignments: concept demo
+# Christina's Consignments: concept experience (v2)
 
-A clickable prototype to pitch a better website for Christina's Consignments. It is a single file with no build step and runs offline (fonts load from Google Fonts when online).
+A clickable prototype of a luxury website for Christina's Consignments: a client storefront, a consignor portal and an owner/admin dashboard.
 
-**Open it:** double-click `index.html`, or drag it into Chrome or Safari.
+**Open it:** double-click `index.html` (Chrome or Safari). Keep `styles.css` and `app.js` in the same folder. Nothing to install. It works offline, and the fonts load when you're online.
 
-## What to show in the demo (about 5 minutes)
-Use the **"view as"** switch at the top to move between the three user panels.
+`v1-index.html` is the first, simpler version, kept for comparison.
 
-1. **Shopper:** home page with prices, an authenticity guarantee and new arrivals. Then:
-   - Search and filter (Shop, then try "Hermès" or sort by price)
-   - Open an item, then **Add to bag**, then checkout (Apple Pay style), then a confirmation message
-   - Save an item to the wishlist (heart) and set up a "text me when it arrives" alert
-2. **Sell with us:** an earnings calculator (drag the slider) and a consignment application form.
-3. **Consignor:** a dashboard showing balance, items, price-drop timers, sold items, notifications and the payout request button.
-4. **Owner / Admin:** sales chart, a to-do list and slow movers. Click **-15%** to mark an item down. **Quick intake:** add an item, switch to Shopper, and it's already on the site.
+## Demo script (about 7 minutes)
+1. **The opening (30 s):** let the intro play. Move the mouse over the hero: the gold silk follows the cursor. Scroll slowly; headlines and images animate in.
+2. **Shopping (2 min):**
+   - Drag the "New edit" row sideways. Hover a bag: the card tilts, shines and offers **Quick view**.
+   - Open the **Hermès Kelly**. Hover the main photo for the zoom lens, then click the other angles. Point out the **certificate of authenticity** and the item's journey.
+   - **Add to bag → Secure checkout → Pay.** Watch the gold confetti and the "behind the scenes" message.
+3. **Concierge (30 s):** click **Ask the concierge** and try "Show me Hermès" or "bags under $1,500".
+4. **Consign (1 min):** drag the **earnings calculator** slider. Drop a photo into the form; it previews right away.
+5. **Consignor portal (1 min):** switch to **Consignor** at the top and sign in with the **passkey**. Show the item's live progress (Received → Authenticated → Listed → Sold → Paid), the earnings chart and **Request payout**.
+6. **Atelier admin (2 min):** switch to **Atelier admin**: passkey, then **two-step code** (click "Autofill demo code").
+   - Overview: hover the revenue chart, watch the **live activity** feed update, use **−15%** on a slow seller, **Notify 12 Hermès clients**.
+   - Inventory: **Write description with AI**, then publish. The piece is live on the shop right away.
+   - Consignors: approve or decline submissions.
+   - **Security center:** security score, permissions, active sessions (revoke one), audit log.
 
-## Notes
-- All prices, sales figures, consignor names and the address and hours are **sample data**. Item names come from the store's public listing.
-- Product images are stylized placeholders. The real build uses the store's own photos.
-- Nothing is sent anywhere. The wishlist, bag and added items are saved only in your browser.
+## Important
+- **All prices, numbers, names, reviews, address and hours are sample data.** Say so when you present.
+- Product images are original illustrations, not real photos. The production site would use the boutique's own photography.
+- Nothing is sent anywhere. Payments, texts and sign-ins are simulated.
+- See `SECURITY.md` for the production security plan.

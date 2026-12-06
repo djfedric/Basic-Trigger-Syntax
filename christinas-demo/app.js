@@ -5,9 +5,9 @@
 
 /* ============================ DATA ============================ */
 const ITEMS_BASE = [
-  {id:"1780-001",brand:"Hermès",name:"Kelly 28 Sellier in Noir Epsom",cat:"Handbags",type:"kelly",color:"#1c1a18",hw:"gold",price:14500,cond:"Pristine",days:1,feat:true},
+  {id:"1780-001",brand:"Hermès",name:"Kelly 28 in Black Epsom Leather",cat:"Handbags",type:"kelly",color:"#1c1a18",hw:"gold",price:14500,cond:"Never used",days:1,feat:true},
   {id:"1780-002",brand:"Chanel",name:"Boy Bag in Green Caviar",cat:"Handbags",type:"flap",mat:"quilt",color:"#2f5a3e",hw:"silver",price:4200,cond:"Excellent",days:1},
-  {id:"1388-045",brand:"Hermès",name:"Picotin Lock 18 in Etoupe",cat:"Handbags",type:"bucket",color:"#8b7b6b",hw:"silver",price:3450,cond:"Excellent",days:2},
+  {id:"1388-045",brand:"Hermès",name:"Picotin Lock 18 in Taupe",cat:"Handbags",type:"bucket",color:"#8b7b6b",hw:"silver",price:3450,cond:"Excellent",days:2},
   {id:"1501-011",brand:"Hermès",name:"Evelyne TPM 16 in Gold",cat:"Handbags",type:"messenger",color:"#b5793e",hw:"silver",price:2650,cond:"Excellent",days:2},
   {id:"1796-003",brand:"Chanel",name:"Mademoiselle Flap Bag",cat:"Handbags",type:"flap",mat:"quilt",color:"#1b1b1b",hw:"silver",price:2350,cond:"Very good",days:1},
   {id:"1622-004",brand:"Bottega Veneta",name:"Roma Bag in Burgundy Intrecciato",cat:"Handbags",type:"tote",mat:"weave",color:"#6b1f2e",hw:"gold",price:1480,was:1750,cond:"Excellent",days:47},
@@ -191,7 +191,7 @@ function art(i, view = "main", dark = false, fit = "slice") {
 /* ============================ SMALL COMPONENTS ============================ */
 const heart = `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 function pcard(i, extra = "") {
-  const tags = [i.was ? `<span class="tag sale">Final markdown</span>` : i.days <= 2 ? `<span class="tag">Just in</span>` : "", i.price > 10000 ? `<span class="tag gold">Rare</span>` : ""].join("");
+  const tags = [i.was ? `<span class="tag sale">Sale</span>` : i.days <= 2 ? `<span class="tag">Just in</span>` : "", i.price > 10000 ? `<span class="tag gold">Rare</span>` : ""].join("");
   return `<article class="pcard ${extra}">
     <a class="frame" href="#/item/${i.id}" aria-label="${esc(i.brand + " " + i.name)}">${art(i)}<div class="tags">${tags}</div></a>
     <button class="wish ${wish.has(i.id) ? "on" : ""}" data-wish="${i.id}" aria-pressed="${wish.has(i.id)}" aria-label="Save ${esc(i.name)}">${heart}</button>
@@ -215,12 +215,12 @@ function vHome() {
     <div class="hero-fallback"></div><canvas id="silk" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <div class="eyebrow rv">Authenticated designer resale · Est. Michigan</div>
+        <div class="eyebrow rv">Authentic designer resale · Michigan</div>
         ${splitTitle("h1", "display", "Luxury, <em>loved</em><br>again.")}
-        <p class="rv d2">Hermès, Chanel, Louis Vuitton and the houses you love — hand-inspected, verified, and guaranteed for life. Reserve online in seconds.</p>
-        <div class="ctas rv d3"><a class="btn gold" href="#/shop?f=new" data-mag>Explore new in <span class="arrow">→</span></a><a class="btn line" href="#/consign" data-mag>Consign with us</a></div>
+        <p class="rv d2">Hermès, Chanel, Louis Vuitton and more — checked by hand, verified authentic, and guaranteed for life. Hold any piece online in seconds.</p>
+        <div class="ctas rv d3"><a class="btn gold" href="#/shop?f=new" data-mag>Shop new arrivals <span class="arrow">→</span></a><a class="btn line" href="#/consign" data-mag>Sell with us</a></div>
       </div>
-      <div class="hero-meta rv d4"><div><b data-count="1381">0</b><span>Pieces in the boutique</span></div><div><b data-count="109">0</b><span>Arrived this week</span></div><div><b>100%</b><span>Authenticity guaranteed</span></div></div>
+      <div class="hero-meta rv d4"><div><b data-count="1381">0</b><span>Pieces in the store</span></div><div><b data-count="109">0</b><span>Arrived this week</span></div><div><b>100%</b><span>Authenticity guaranteed</span></div></div>
     </div>
     <div class="scroll-cue" aria-hidden="true"></div>
   </section>
@@ -228,7 +228,7 @@ function vHome() {
   <div class="marquee" aria-hidden="true"><div class="track">${[...BRANDS, ...BRANDS].map(b => `<span>${b}</span>`).join("")}</div></div>
 
   <section class="sec light">
-    <div class="wrap"><div class="sec-head"><div><div class="eyebrow rv">Just arrived</div>${splitTitle("h2", "title", "The <em>new</em> edit")}</div>
+    <div class="wrap"><div class="sec-head"><div><div class="eyebrow rv">Just arrived</div>${splitTitle("h2", "title", "New <em>arrivals</em>")}</div>
       <div class="rail-ctl rv"><button data-rail="-1" aria-label="Previous">←</button><button data-rail="1" aria-label="Next">→</button></div></div></div>
     <div class="rail-wrap"><div class="rail" id="rail">${fresh.map(i => pcard(i)).join("")}</div><div class="progress"><i id="railbar"></i></div></div>
     <div class="wrap" style="margin-top:50px"><a class="link" href="#/shop">Shop all 1,381 pieces <span class="arrow">→</span></a></div>
@@ -240,8 +240,8 @@ function vHome() {
         <div class="float rv d2"><div class="eyebrow" style="margin-bottom:10px">Certificate</div><div style="font:400 20px var(--serif)">CC-2026-${chanel.id}</div><div class="dim" style="font-size:12.5px;margin-top:4px">Verified · 14-point inspection</div></div>
       </div>
       <div>
-        <div class="eyebrow rv">The Christina's promise</div>
-        ${splitTitle("h2", "title", "Authenticated <em>by hand</em>, guaranteed for life.")}
+        <div class="eyebrow rv">Our promise</div>
+        ${splitTitle("h2", "title", "Checked <em>by hand</em>, guaranteed for life.")}
         <ol class="checks">
           <li class="rv"><b>01</b><div><strong>Expert inspection</strong><span>Stitching, hardware, date codes and materials checked against references.</span></div></li>
           <li class="rv d1"><b>02</b><div><strong>Third-party verification</strong><span>Every piece over $1,000 is independently verified before it's listed.</span></div></li>
@@ -255,34 +255,34 @@ function vHome() {
   <section class="spot">
     <div class="clip" style="position:relative">${art(spot, "main", true)}</div>
     <div class="copy">
-      <div class="eyebrow rv">The spotlight</div>
+      <div class="eyebrow rv">Featured piece</div>
       ${splitTitle("h2", "title", `${esc(spot.brand)} <em>${esc(spot.name.split(" in ")[0])}</em>`)}
       <div class="price rv d1">${money(spot.price)}</div>
       <div class="live rv d2"><i></i> ${saves(spot) + 9} people are viewing this piece</div>
-      <dl class="rv d2"><dt>Material</dt><dd>${esc(spot.name.split(" in ")[1] || "Leather")}</dd><dt>Hardware</dt><dd>Gold-plated</dd><dt>Condition</dt><dd>${spot.cond} · plastic on hardware</dd><dt>Includes</dt><dd>Box, dust bag, receipt, certificate</dd></dl>
-      <div style="display:flex;gap:10px;flex-wrap:wrap" class="rv d3"><a class="btn gold" href="#/item/${spot.id}" data-mag>View the piece</a><a class="btn line" href="#/appointments" data-mag>Book a private viewing</a></div>
+      <dl class="rv d2"><dt>Material</dt><dd>${esc(spot.name.split(" in ")[1] || "Leather")}</dd><dt>Hardware</dt><dd>Gold-plated</dd><dt>Condition</dt><dd>${spot.cond} · protective film still on hardware</dd><dt>Includes</dt><dd>Box, dust bag, receipt, certificate</dd></dl>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" class="rv d3"><a class="btn gold" href="#/item/${spot.id}" data-mag>View the piece</a><a class="btn line" href="#/appointments" data-mag>Book a visit to see it</a></div>
     </div>
   </section>
 
   <section class="sec light">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow rv">Shop by category</div>${splitTitle("h2", "title", "Find your <em>next</em> piece")}</div></div>
+      <div class="sec-head"><div><div class="eyebrow rv">Shop by category</div>${splitTitle("h2", "title", "Shop by <em>category</em>")}</div></div>
       <div class="cats">
         <a class="cat rv" href="#/shop?c=Handbags">${art(byId("1388-045"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">${ITEMS.filter(i => i.cat === "Handbags").length * 71} pieces</div><h3>Handbags</h3></div></a>
         <a class="cat rv d1" href="#/shop?c=Shoes">${art(byId("219-010"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">214 pieces</div><h3>Shoes</h3></div></a>
         <a class="cat rv d2" href="#/shop?c=Accessories">${art(byId("1501-012"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">186 pieces</div><h3>Accessories</h3></div></a>
-        <a class="cat rv d1" href="#/shop?f=sale">${art(byId("1622-004"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">Up to 40% off</div><h3>Final markdowns</h3></div></a>
-        <a class="cat rv d2" href="#/shop?b=Herm%C3%A8s">${art(byId("1501-011"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">The Hermès room</div><h3>Hermès</h3></div></a>
+        <a class="cat rv d1" href="#/shop?f=sale">${art(byId("1622-004"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">Up to 40% off</div><h3>Sale</h3></div></a>
+        <a class="cat rv d2" href="#/shop?b=Herm%C3%A8s">${art(byId("1501-011"), "main", false, "meet")}<div><div class="eyebrow" style="color:var(--champ-2)">All Hermès</div><h3>Hermès</h3></div></a>
       </div>
     </div>
   </section>
 
   <section class="sec">
     <div class="wrap">
-      <div class="sec-head"><div><div class="eyebrow rv">Kind words · sample</div>${splitTitle("h2", "title", "Loved by <em>clients</em>")}</div></div>
+      <div class="sec-head"><div><div class="eyebrow rv">Reviews · sample</div>${splitTitle("h2", "title", "What <em>customers</em> say")}</div></div>
       <div class="quotes">
         <div class="quote rv"><div class="stars">★★★★★</div><p>"Found my dream Evelyne and reserved it from my phone on the way over. Seamless."</p><span class="dim">Sample client · Birmingham</span></div>
-        <div class="quote rv d1"><div class="stars">★★★★★</div><p>"I consign everything here. Watching my items sell in the portal is addictive."</p><span class="dim">Sample consignor · Troy</span></div>
+        <div class="quote rv d1"><div class="stars">★★★★★</div><p>"I consign everything here. Watching my items sell in the portal is addictive."</p><span class="dim">Sample seller · Troy</span></div>
         <div class="quote rv d2"><div class="stars">★★★★★</div><p>"The authenticity certificate gave me total peace of mind on a Kelly."</p><span class="dim">Sample client · Bloomfield Hills</span></div>
       </div>
     </div>
@@ -291,9 +291,9 @@ function vHome() {
   <section class="sec" style="padding-top:0"><div class="wrap">${apptBlock()}</div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap" style="text-align:center;max-width:820px">
-    <div class="eyebrow rv">First access</div>
-    ${splitTitle("h2", "title", "Hear about the <em>Birkin</em> before anyone else.")}
-    <p class="dim rv d1" style="margin-top:20px">Tell us what you're hunting. We'll text you the moment it arrives — before it reaches the floor.</p>
+    <div class="eyebrow rv">New arrival alerts</div>
+    ${splitTitle("h2", "title", "Be the first to know when your <em>bag</em> arrives.")}
+    <p class="dim rv d1" style="margin-top:20px">Tell us the designer you want. We'll text you as soon as it comes in — before it goes on display.</p>
     <form class="alert-row rv d2" data-form="alert"><select class="field" aria-label="Designer">${BRANDS.map(b => `<option>${b}</option>`).join("")}</select><input class="field" type="tel" required placeholder="Mobile number" aria-label="Mobile number" autocomplete="tel" pattern="[0-9()+\\-. ]{7,20}"><button class="btn gold" data-mag>Notify me</button></form>
   </div></section>`;
 }
@@ -301,8 +301,8 @@ function vHome() {
 function apptBlock() {
   const d = new Date(), days = [...Array(7)].map((_, k) => { const x = new Date(d); x.setDate(d.getDate() + k + 1); return x; });
   return `<div class="appt rv">
-    <div><div class="eyebrow">Private viewing</div>${splitTitle("h2", "title", "The boutique, <em>reserved</em> for you.")}
-      <p class="dim" style="max-width:440px;margin:22px 0 0">Book a one-on-one appointment. We'll pull your wishlist pieces, pour a glass of champagne, and give you the floor before it opens.</p>
+    <div><div class="eyebrow">Book a visit</div>${splitTitle("h2", "title", "Shop the store, <em>one-on-one.</em>")}
+      <p class="dim" style="max-width:440px;margin:22px 0 0">Book a private appointment. We'll have your favorite pieces ready to try, and the store to yourself.</p>
       <p class="dim" style="font-size:13px;margin-top:22px">Address placeholder · Metro Detroit, MI · (248) 882-2833</p></div>
     <div>
       <div class="days" role="group" aria-label="Choose a day">${days.map((x, k) => `<button class="day ${k === 0 ? "on" : ""}" data-day="${k}">${x.toLocaleDateString("en-US", {weekday: "short"})}<b>${x.getDate()}</b></button>`).join("")}</div>
@@ -315,7 +315,7 @@ function vShop(q) {
   const f = q.get("f"), c = q.get("c"), b = q.get("b"), s = (q.get("s") || "").toLowerCase().trim(), sort = q.get("sort") || "new", max = +(q.get("max") || 15000);
   let list = ITEMS.filter(i => (!f || (f === "new" && i.days <= 5) || (f === "sale" && i.was) || (f === "saved" && wish.has(i.id))) && (!c || i.cat === c) && (!b || i.brand === b) && i.price <= max && (!s || (i.brand + " " + i.name + " " + i.cat).toLowerCase().includes(s)));
   list.sort(sort === "low" ? (x, y) => x.price - y.price : sort === "high" ? (x, y) => y.price - x.price : (x, y) => x.days - y.days);
-  const title = f === "new" ? "New <em>in</em>" : f === "sale" ? "Final <em>markdowns</em>" : f === "saved" ? "Your <em>wishlist</em>" : b ? esc(b) : c ? esc(c) : "The <em>collection</em>";
+  const title = f === "new" ? "New <em>arrivals</em>" : f === "sale" ? "On <em>sale</em>" : f === "saved" ? "Your <em>wishlist</em>" : b ? esc(b) : c ? esc(c) : "Shop <em>all</em>";
   const opt = (k, v, label, n) => { const on = q.get(k) === v; return `<button class="opt ${on ? "on" : ""}" data-q="${k}" data-v="${on ? "" : esc(v)}"><span><i class="box"></i>${label}</span><small>${n}</small></button>`; };
   return `<div class="light">
   <div class="wrap page-hero"><div class="eyebrow rv">${list.length} pieces · updated hourly</div>${splitTitle("h1", "display", title)}</div>
@@ -323,9 +323,9 @@ function vShop(q) {
     <aside class="filters" id="filters" aria-label="Filters">
       <div><h4>Category</h4>${["Handbags", "Shoes", "Accessories"].map(x => opt("c", x, x, ITEMS.filter(i => i.cat === x).length)).join("")}</div>
       <div><h4>Designer</h4>${BRANDS.map(x => opt("b", x, x, ITEMS.filter(i => i.brand === x).length)).join("")}</div>
-      <div><h4>Edit</h4>${opt("f", "new", "New in", ITEMS.filter(i => i.days <= 5).length)}${opt("f", "sale", "Final markdowns", ITEMS.filter(i => i.was).length)}${opt("f", "saved", "Wishlist", wish.size)}</div>
+      <div><h4>Show</h4>${opt("f", "new", "New arrivals", ITEMS.filter(i => i.days <= 5).length)}${opt("f", "sale", "On sale", ITEMS.filter(i => i.was).length)}${opt("f", "saved", "Wishlist", wish.size)}</div>
       <div><h4>Max price · <span id="maxv">${money(max)}</span></h4><input class="range" type="range" min="200" max="15000" step="100" value="${max}" id="maxr" aria-label="Maximum price"></div>
-      <a class="link" href="#/shop">Clear all</a>
+      <a class="link" href="#/shop">Clear filters</a>
     </aside>
     <div>
       <div class="shop-bar">
@@ -351,10 +351,10 @@ function vItem(id) {
       <div class="crumbs"><a href="#/shop">Shop</a> / <a href="#/shop?b=${encodeURIComponent(i.brand)}">${esc(i.brand)}</a> / ${esc(i.id)}</div>
       <div class="eyebrow">${esc(i.brand)}</div>
       <h1>${esc(i.name)}</h1>
-      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="price">${money(i.price)}</span>${i.was ? `<s class="muted">${money(i.was)}</s><span class="tag sale">Final markdown</span>` : ""}</div>
+      <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap"><span class="price">${money(i.price)}</span>${i.was ? `<s class="muted">${money(i.was)}</s><span class="tag sale">Sale</span>` : ""}</div>
       <p class="sub">Or 4 interest-free payments of ${money(i.price / 4)} · Taxes calculated at checkout</p>
-      <div class="status"><span><i></i>In the boutique now</span><span>♡ ${saves(i)} saves</span><span>Condition: ${esc(i.cond)}</span>${i.size ? `<span>Size ${esc(i.size)}</span>` : ""}</div>
-      <div class="buy"><button class="btn dark" data-add="${i.id}">Add to bag</button><button class="btn ghost" data-reserve="${i.id}">Reserve 48 hours</button></div>
+      <div class="status"><span><i></i>In the store now</span><span>♡ ${saves(i)} saves</span><span>Condition: ${esc(i.cond)}</span>${i.size ? `<span>Size ${esc(i.size)}</span>` : ""}</div>
+      <div class="buy"><button class="btn dark" data-add="${i.id}">Add to bag</button><button class="btn ghost" data-reserve="${i.id}">Hold for 48 hours</button></div>
       <button class="btn ghost block" style="margin-top:10px" data-wish="${i.id}">${wish.has(i.id) ? "♥ In your wishlist" : "♡ Add to wishlist"}</button>
       <div class="cert">
         <div class="cert-top"><div><div class="eyebrow">Certificate of authenticity</div><div style="font:400 24px var(--display);margin-top:8px">CC-2026-${esc(i.id)}</div></div><div class="seal">C</div></div>
@@ -362,36 +362,36 @@ function vItem(id) {
       </div>
       <div class="acc">
         <details open><summary>The piece's journey</summary><div class="in"><ol class="journey">
-          <li><span>Consigned by a local client</span><small>${i.days + 6} days ago</small></li>
-          <li><span>Inspected & authenticated</span><small>${i.days + 4} days ago</small></li>
+          <li><span>Brought in by a local seller</span><small>${i.days + 6} days ago</small></li>
+          <li><span>Checked & verified authentic</span><small>${i.days + 4} days ago</small></li>
           <li><span>Photographed in studio</span><small>${i.days + 1} days ago</small></li>
-          <li><span>Listed in the boutique & online</span><small>${i.days ? i.days + " days ago" : "Today"}</small></li>
+          <li><span>Put on sale in the store & online</span><small>${i.days ? i.days + " days ago" : "Today"}</small></li>
           <li class="todo"><span>Yours?</span><small></small></li></ol></div></details>
-        <details><summary>Details & condition</summary><div class="in">Category: ${esc(i.cat)} · Condition: ${esc(i.cond)} — light signs of wear consistent with careful use, photographed in detail. Ask the concierge for a live video walkthrough.</div></details>
-        <details><summary>Delivery & returns</summary><div class="in">Complimentary pickup in the boutique. Insured, signature-required shipping nationwide ($25). Returns within 7 days if unworn with tags.</div></details>
+        <details><summary>Details & condition</summary><div class="in">Category: ${esc(i.cat)} · Condition: ${esc(i.cond)} — light signs of wear consistent with careful use, photographed in detail. Message us for a live video of this piece.</div></details>
+        <details><summary>Delivery & returns</summary><div class="in">Free pickup at the store. Insured shipping anywhere in the US, signature required ($25). Returns within 7 days if unworn with tags.</div></details>
       </div>
     </div></div>
-    <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><div class="eyebrow rv">You may also love</div>${splitTitle("h2", "title", "Pieces with <em>presence</em>")}</div></div>
+    <section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div><div class="eyebrow rv">You may also love</div>${splitTitle("h2", "title", "More <em>like this</em>")}</div></div>
       <div class="pgrid">${similar.map((x, k) => pcard(x, `rv d${k % 3}`)).join("")}</div></div></section></div>`;
 }
 
 function vConsign() {
   return `<section class="page-hero"><div class="wrap">
-    <div class="eyebrow rv">Consign with Christina's</div>
-    ${splitTitle("h1", "display", "Your closet, <em>curated</em><br>into income.")}
-    <p class="dim rv d2" style="max-width:520px;margin-top:26px;font-size:16px">We authenticate, photograph, price, and sell your designer pieces — in the boutique and online. You follow every step in your private consignor portal.</p>
+    <div class="eyebrow rv">Sell with Christina's</div>
+    ${splitTitle("h1", "display", "Turn your closet<br>into <em>cash.</em>")}
+    <p class="dim rv d2" style="max-width:520px;margin-top:26px;font-size:16px">We check, photograph, price and sell your designer pieces — in the store and online. You can follow every step in your own seller account.</p>
   </div></section>
   <section class="sec" style="padding-top:20px"><div class="wrap"><div class="steps4">
     <div class="rv"><b>01</b><h3>Submit</h3><p>Upload a few photos. We reply within 24 hours with an estimate.</p></div>
     <div class="rv d1"><b>02</b><h3>Drop off</h3><p>Book a time online — no lines. Or schedule a home pickup for collections.</p></div>
-    <div class="rv d2"><b>03</b><h3>We sell</h3><p>Listed in-store, online and to our private client list within 48 hours.</p></div>
+    <div class="rv d2"><b>03</b><h3>We sell</h3><p>In the store, online and sent to our shoppers within 48 hours.</p></div>
     <div class="rv d3"><b>04</b><h3>Get paid</h3><p>Direct deposit within 2 days of sale, or store credit with a 10% bonus.</p></div>
   </div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap"><div class="calc rv">
     <div><div class="eyebrow">Earnings calculator</div><h2 class="title">What could your piece <em>earn?</em></h2>
       <input type="range" id="calc" min="200" max="15000" step="50" value="3000" aria-label="Expected selling price">
       <div style="display:flex;justify-content:space-between" class="dim"><span>Selling price</span><b style="color:var(--ivory)" id="calcv">$3,000</b></div>
-      <p class="dim" style="font-size:12.5px;margin-top:18px">Sample split: 60% on pieces above $500, 50% below. Final terms set by the boutique.</p></div>
+      <p class="dim" style="font-size:12.5px;margin-top:18px">Sample split: 60% on pieces above $500, 50% below. Final terms set by the store.</p></div>
     <div style="text-align:center"><div class="eyebrow" style="margin-bottom:16px">You receive</div><div class="out" id="calco">$1,800</div><div class="dim" id="calcc" style="margin-top:12px">or $1,980 in store credit</div></div>
   </div></div></section>
   <section class="sec" style="padding-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:60px">
@@ -407,7 +407,7 @@ function vConsign() {
       <label>Tell us about it<textarea rows="3" maxlength="600" placeholder="Model, color, size, condition, box, receipt…"></textarea></label>
       <label class="drop" id="drop" tabindex="0">Drag photos here or click to upload<input type="file" accept="image/*" multiple hidden id="files"><span class="dim" style="display:block;font-size:12px;margin-top:6px;letter-spacing:0;text-transform:none">Images stay on your device in this demo · max 10 · stripped of location data in production</span></label>
       <div class="previews" id="previews"></div>
-      <label class="check"><input type="checkbox" required> I agree to the consignor agreement and privacy policy</label>
+      <label class="check"><input type="checkbox" required> I agree to the seller agreement and privacy policy</label>
       <button class="btn gold" data-mag>Submit for review <span class="arrow">→</span></button>
     </form></div></section>`;
 }
@@ -415,9 +415,9 @@ function vAppts() { return `<section class="page-hero"><div class="wrap"><div cl
 
 function vLocked(role) {
   return `<section class="page-hero" style="min-height:60vh;display:grid;place-items:center;text-align:center"><div class="wrap">
-    <div class="eyebrow rv">${role === "admin" ? "Atelier admin" : "Consignor portal"} · secured</div>
-    ${splitTitle("h1", "display", role === "admin" ? "Staff <em>only.</em>" : "Welcome <em>back.</em>")}
-    <p class="dim rv d2" style="margin:24px auto 30px;max-width:460px">Protected by passkeys${role === "admin" ? ", mandatory two-step verification" : ""} and automatic sign-out after 30 minutes of inactivity.</p>
+    <div class="eyebrow rv">${role === "admin" ? "Store owner" : "Seller account"} · secure sign-in</div>
+    ${splitTitle("h1", "display", role === "admin" ? "Owner & staff <em>only.</em>" : "Welcome <em>back.</em>")}
+    <p class="dim rv d2" style="margin:24px auto 30px;max-width:460px">Sign in with Face ID or fingerprint${role === "admin" ? ", plus a 6-digit code from your phone" : ""}. You're signed out automatically after 30 minutes away.</p>
     <button class="btn gold rv d3" data-auth="${role}">Sign in securely</button></div></section>`;
 }
 
@@ -428,18 +428,18 @@ function vPortal() {
   const C = 2 * Math.PI * 70, seg = [[.62, "#c6a56b"], [.23, "#e7d2a4"], [.15, "#5b5148"]];
   let off = 0;
   return `<div class="wrap dash">
-    <div class="dash-head"><div><div class="eyebrow">Consignor #${CONSIGNOR.id} · <span style="color:#8fd0af">● Secure session</span></div><h1 class="split" data-split>Good evening, <em style="font-family:var(--serif);color:var(--champ-2)">${CONSIGNOR.first}</em></h1></div>
+    <div class="dash-head"><div><div class="eyebrow">Seller #${CONSIGNOR.id} · <span style="color:#8fd0af">● Signed in securely</span></div><h1 class="split" data-split>Good evening, <em style="font-family:var(--serif);color:var(--champ-2)">${CONSIGNOR.first}</em></h1></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn line sm" href="#/consign">+ Submit pieces</a><button class="btn gold sm" data-payout>Request payout</button><button class="btn line sm" data-signout="portal">Sign out</button></div></div>
     <div class="kpis">
       <div class="kpi rv"><span>Available balance</span><b data-count="${bal}" data-money>$0</b><small>Ready to pay out</small>${spark([2, 4, 3, 6, 5, 8, 9])}</div>
-      <div class="kpi rv d1"><span>On the floor</span><b data-count="${mine.length}">0</b><small>${mine.reduce((s, i) => s + saves(i), 0)} client saves</small>${spark([3, 3, 4, 4, 5, 4, 4])}</div>
+      <div class="kpi rv d1"><span>Items in store</span><b data-count="${mine.length}">0</b><small>${mine.reduce((s, i) => s + saves(i), 0)} shopper saves</small>${spark([3, 3, 4, 4, 5, 4, 4])}</div>
       <div class="kpi rv d2"><span>Sold this year</span><b data-count="23">0</b><small>▲ 18% vs 2025</small>${spark([1, 2, 2, 3, 5, 6, 8])}</div>
       <div class="kpi rv d3"><span>Lifetime earnings</span><b data-count="14820" data-money>$0</b><small>Since 2022</small>${spark([2, 3, 5, 6, 8, 9, 11])}</div>
     </div>
     <div class="dgrid"><div>
       <div class="pnl rv"><div class="pnl-h"><h3>Live: ${esc(feat.brand)} ${esc(feat.name.split(" in ")[0])}</h3><span class="pill ok"><i></i>Listed</span></div>
         <div class="timeline"><div class="done">Received</div><div class="done">Authenticated</div><div class="done">Photographed</div><div class="done now">Listed</div><div>Sold</div><div>Paid</div></div>
-        <p class="dim" style="font-size:13px;margin:18px 0 0">${saves(feat)} clients saved this piece · 3 asked about it this week · next markdown in 28 days (you can opt out).</p></div>
+        <p class="dim" style="font-size:13px;margin:18px 0 0">${saves(feat)} shoppers saved this piece · 3 asked about it this week · next markdown in 28 days (you can opt out).</p></div>
       <div class="pnl rv"><div class="pnl-h"><h3>My pieces</h3><span class="pill mute">${mine.length} active</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th>Piece</th><th>Price</th><th>You earn</th><th>Status</th><th>Saves</th></tr></thead><tbody>
         ${mine.map(i => `<tr><td><div class="itm"><span class="thumb">${art(i)}</span><span>${esc(i.brand)}<small>${esc(i.name)}</small></span></div></td><td>${money(i.price)}</td><td><b>${money(i.price * CONSIGNOR.split)}</b></td><td>${i.id === "1388-048" ? `<span class="pill warn"><i></i>Reserved</span>` : `<span class="pill ok"><i></i>Listed</span>`}</td><td>♡ ${saves(i)}</td></tr>`).join("")}
       </tbody></table></div></div>
@@ -463,10 +463,10 @@ function vPortal() {
 
 let adminTab = "overview";
 function vAdmin() {
-  const tabs = [["overview", "Overview"], ["inventory", "Inventory & intake"], ["consignors", "Consignors"], ["security", "Security center"]];
+  const tabs = [["overview", "Overview"], ["inventory", "Add items"], ["consignors", "Sellers"], ["security", "Security"]];
   return `<div class="wrap dash">
-    <div class="dash-head"><div><div class="eyebrow">Atelier admin · <span style="color:#8fd0af">● MFA verified · this device</span></div><h1 class="split" data-split>Good morning, <em style="font-family:var(--serif);color:var(--champ-2)">${ADMIN.first}</em></h1></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill ok"><i></i>Boutique open · 3 staff on shift</span><button class="btn line sm" data-signout="admin">Sign out</button></div></div>
+    <div class="dash-head"><div><div class="eyebrow">Store owner · <span style="color:#8fd0af">● Signed in securely</span></div><h1 class="split" data-split>Good morning, <em style="font-family:var(--serif);color:var(--champ-2)">${ADMIN.first}</em></h1></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill ok"><i></i>Store open · 3 staff working</span><button class="btn line sm" data-signout="admin">Sign out</button></div></div>
     <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${adminTab === k}" class="${adminTab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}</div>
     <div id="tabpane">${adminPane()}</div></div>`;
 }
@@ -482,12 +482,12 @@ function aOverview() {
   const line = pts.map(p => p.join(",")).join(" ");
   const stale = ITEMS.filter(i => i.days > 35);
   return `<div class="kpis">
-      <div class="kpi rv"><span>Revenue · 30 days</span><b data-count="142380" data-money>$0</b><small>▲ 31% vs prior 30</small>${spark(vals.slice(-8))}</div>
+      <div class="kpi rv"><span>Sales · last 30 days</span><b data-count="142380" data-money>$0</b><small>▲ 31% vs prior 30</small>${spark(vals.slice(-8))}</div>
       <div class="kpi rv d1"><span>Online orders</span><b data-count="64">0</b><small>▲ new channel</small>${spark([1, 2, 3, 3, 5, 6, 8])}</div>
-      <div class="kpi rv d2"><span>Reservations</span><b data-count="41">0</b><small>78% convert to sale</small>${spark([3, 4, 3, 5, 6, 5, 7])}</div>
-      <div class="kpi rv d3"><span>Owed to consignors</span><b data-count="18940" data-money>$0</b><small>Auto-payout Dec 15</small>${spark([5, 6, 5, 7, 6, 8, 7])}</div></div>
+      <div class="kpi rv d2"><span>Items on hold</span><b data-count="41">0</b><small>78% end in a sale</small>${spark([3, 4, 3, 5, 6, 5, 7])}</div>
+      <div class="kpi rv d3"><span>Owed to sellers</span><b data-count="18940" data-money>$0</b><small>Paid out Dec 15</small>${spark([5, 6, 5, 7, 6, 8, 7])}</div></div>
     <div class="dgrid"><div>
-      <div class="pnl rv"><div class="pnl-h"><h3>Revenue · last 30 days</h3><span class="pill mute" id="tip">Hover the chart</span></div>
+      <div class="pnl rv"><div class="pnl-h"><h3>Sales · last 30 days</h3><span class="pill mute" id="tip">Hover the chart</span></div>
         <svg class="chart" id="chart" viewBox="0 -10 ${W} ${Hh + 30}" role="img" aria-label="Revenue trending up over 30 days">
           <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6a56b" stop-opacity=".35"/><stop offset="1" stop-color="#c6a56b" stop-opacity="0"/></linearGradient></defs>
           ${[0, 1, 2, 3].map(k => `<line x1="0" x2="${W}" y1="${k * Hh / 3}" y2="${k * Hh / 3}" stroke="#2b2622" stroke-dasharray="2 6"/>`).join("")}
@@ -495,8 +495,8 @@ function aOverview() {
           <line id="cx" x1="0" x2="0" y1="0" y2="${Hh}" stroke="#c6a56b" opacity="0"/><circle id="cd" r="5" fill="#e7d2a4" opacity="0"/>
           ${["Nov 6", "Nov 13", "Nov 20", "Nov 27", "Dec 4"].map((d, k) => `<text x="${k * W / 4}" y="${Hh + 18}" fill="#7a7268" font-size="11" text-anchor="${k === 0 ? "start" : k === 4 ? "end" : "middle"}">${d}</text>`).join("")}
         </svg>
-        <div class="bars" style="margin-top:22px"><div>In boutique · 58%<div class="bar"><i data-w="58"></i></div></div><div>Online checkout · 27%<div class="bar"><i data-w="27"></i></div></div><div>Reserve & collect · 15%<div class="bar"><i data-w="15"></i></div></div></div></div>
-      <div class="pnl rv"><div class="pnl-h"><h3>Slow movers · AI pricing</h3><span class="pill">Suggested</span></div><div class="scroll-x"><table class="tbl"><tbody>
+        <div class="bars" style="margin-top:22px"><div>In store · 58%<div class="bar"><i data-w="58"></i></div></div><div>Online checkout · 27%<div class="bar"><i data-w="27"></i></div></div><div>Hold & pick up · 15%<div class="bar"><i data-w="15"></i></div></div></div></div>
+      <div class="pnl rv"><div class="pnl-h"><h3>Not selling yet</h3><span class="pill">Suggested price drops</span></div><div class="scroll-x"><table class="tbl"><tbody>
         ${stale.map(i => `<tr><td><div class="itm"><span class="thumb">${art(i)}</span><span>${esc(i.brand)}<small>${esc(i.name)} · ${i.days} days</small></span></div></td><td>${money(i.price)}</td><td style="text-align:right"><button class="btn line sm" data-markdown="${i.id}">−15% → ${money(i.price * .85)}</button></td></tr>`).join("")}
       </tbody></table></div></div>
     </div><div>
@@ -505,25 +505,25 @@ function aOverview() {
         <div><span class="ic">◷</span><span>Reservation: <b>Gucci Ophidia Tote</b> · pickup 4 PM<small>3 min ago</small></span></div>
         <div><span class="ic">✦</span><span>Online order <b>#10482</b> · $4,200 · Chanel Boy Bag<small>12 min ago</small></span></div></div></div>
       <div class="pnl rv"><div class="pnl-h"><h3>Needs attention</h3></div><div class="feed">
-        <div><span class="ic">6</span><span>Consignment submissions to review<small>Oldest: 9 hours</small></span></div>
-        <div><span class="ic">4</span><span>Reservations to pull for today<small>Next at 12:30</small></span></div>
+        <div><span class="ic">6</span><span>New items from sellers to review<small>Oldest: 9 hours</small></span></div>
+        <div><span class="ic">4</span><span>Held items to get ready today<small>Next at 12:30</small></span></div>
         <div><span class="ic">12</span><span>Clients waiting on a Hermès alert<small>A Kelly just arrived — notify?</small></span></div></div>
         <button class="btn gold sm block" style="margin-top:20px" data-notify>Notify 12 Hermès clients</button></div>
     </div></div>`;
 }
 function aInventory() {
   return `<div class="dgrid"><div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Quick intake</h3><span class="pill">Live on site instantly</span></div>
+    <div class="pnl rv"><div class="pnl-h"><h3>Add a new item</h3><span class="pill">Shows on the website instantly</span></div>
       <form class="form" data-form="intake">
         <div class="two"><label>Designer<select name="brand">${BRANDS.map(b => `<option>${b}</option>`).join("")}</select></label><label>Style<select name="type"><option value="flap">Flap bag</option><option value="tote">Tote</option><option value="bucket">Bucket</option><option value="kelly">Top handle</option><option value="wallet">Wallet on chain</option><option value="heel">Heels</option><option value="boot">Boots</option></select></label></div>
-        <label>Piece name<input name="name" required maxlength="80" placeholder="Classic Flap Medium in Black Caviar"></label>
-        <div class="two"><label>Price ($)<input name="price" type="number" min="1" max="500000" required placeholder="6200"></label><label>Consignor #<input name="cons" required pattern="[0-9]{2,6}" maxlength="6" placeholder="1388"></label></div>
-        <div class="two"><label>Color<input name="color" type="color" value="#1b1b1b" style="padding:6px"></label><label>Condition<select name="cond"><option>Pristine</option><option>Excellent</option><option>Very good</option><option>Good</option></select></label></div>
+        <label>Item name<input name="name" required maxlength="80" placeholder="Classic Flap Medium in Black Caviar"></label>
+        <div class="two"><label>Price ($)<input name="price" type="number" min="1" max="500000" required placeholder="6200"></label><label>Seller #<input name="cons" required pattern="[0-9]{2,6}" maxlength="6" placeholder="1388"></label></div>
+        <div class="two"><label>Color<input name="color" type="color" value="#1b1b1b" style="padding:6px"></label><label>Condition<select name="cond"><option>Never used</option><option>Excellent</option><option>Very good</option><option>Good</option></select></label></div>
         <label>Description<textarea name="desc" rows="3" id="desc" maxlength="600"></textarea></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn line sm" data-ai>✦ Write description with AI</button><button class="btn gold sm">Publish to boutique & website</button></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn line sm" data-ai>✦ Write description with AI</button><button class="btn gold sm">Add to store & website</button></div>
       </form></div>
   </div><div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Inventory health</h3></div><div class="bars">
+    <div class="pnl rv"><div class="pnl-h"><h3>Inventory summary</h3></div><div class="bars">
       <div>Handbags · 993<div class="bar"><i data-w="72"></i></div></div><div>Shoes · 214<div class="bar"><i data-w="16"></i></div></div><div>Accessories · 174<div class="bar"><i data-w="12"></i></div></div></div>
       <div class="sec-row" style="margin-top:14px"><span>Listed with photos</span><span class="pill ok">98%</span></div><div class="sec-row"><span>Over 60 days</span><span class="pill warn">37 pieces</span></div><div class="sec-row"><span>Synced to Instagram Shop</span><span class="pill ok">On</span></div></div>
     <div class="pnl rv"><div class="pnl-h"><h3>Recently added</h3></div><div class="feed">${ITEMS.slice(0, 4).map(i => `<div><span class="thumb" style="width:34px;height:34px;border-radius:8px;overflow:hidden;position:relative">${art(i)}</span><span>${esc(i.brand)} · ${esc(i.name)}<small>${money(i.price)} · #${esc(i.id)}</small></span></div>`).join("")}</div></div>
@@ -531,33 +531,33 @@ function aInventory() {
 }
 function aConsignors() {
   const rows = [["Jennifer M.", "1388", 1158, 4, "ok"], ["Alicia R.", "1780", 8920, 2, "ok"], ["Dana K.", "1796", 2440, 4, "ok"], ["Morgan T.", "1501", 512, 3, "ok"], ["Priya S.", "1622", 0, 1, "warn"]];
-  return `<div class="dgrid"><div><div class="pnl rv"><div class="pnl-h"><h3>Consignors</h3><span class="pill mute">412 active</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th>Name</th><th>#</th><th>Balance</th><th>Pieces</th><th>Payout</th></tr></thead><tbody>
+  return `<div class="dgrid"><div><div class="pnl rv"><div class="pnl-h"><h3>Sellers</h3><span class="pill mute">412 active</span></div><div class="scroll-x"><table class="tbl"><thead><tr><th>Name</th><th>#</th><th>Balance</th><th>Pieces</th><th>Payout</th></tr></thead><tbody>
     ${rows.map(r => `<tr><td>${r[0]}</td><td class="dim">${r[1]}</td><td><b>${money(r[2])}</b></td><td>${r[3]}</td><td>${r[4] === "ok" ? `<span class="pill ok"><i></i>Bank verified</span>` : `<span class="pill warn"><i></i>Needs W-9</span>`}</td></tr>`).join("")}
   </tbody></table></div></div></div><div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Submissions to review</h3><span class="pill">6 new</span></div><div class="feed" id="subs">
+    <div class="pnl rv"><div class="pnl-h"><h3>New items to review</h3><span class="pill">6 new</span></div><div class="feed" id="subs">
       ${[["Chanel Classic Flap Jumbo", "Sarah L."], ["Hermès Garden Party 36", "Nicole B."], ["Dior Book Tote", "Jess W."]].map((s, k) => `<div data-sub="${k}"><span class="ic">✦</span><span><b>${s[0]}</b> · ${s[1]}<small>4 photos · est. value auto-suggested</small><span style="display:flex;gap:6px;margin-top:10px"><button class="btn gold sm" data-approve="${k}">Approve</button><button class="btn line sm" data-decline="${k}">Decline</button></span></span></div>`).join("")}
     </div></div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Next payout run</h3></div><div class="sec-row"><span>Dec 15 · 38 consignors</span><b>$18,940</b></div><div class="sec-row"><span>Method</span><span class="dim">ACH via payment provider</span></div><div class="sec-row"><span>Approval</span><span class="pill warn">Owner sign-off required</span></div></div>
+    <div class="pnl rv"><div class="pnl-h"><h3>Next payout run</h3></div><div class="sec-row"><span>Dec 15 · 38 consignors</span><b>$18,940</b></div><div class="sec-row"><span>Method</span><span class="dim">Bank transfer</span></div><div class="sec-row"><span>Approval</span><span class="pill warn">Needs your approval</span></div></div>
   </div></div>`;
 }
 function aSecurity() {
-  const checks = [["HTTPS everywhere · TLS 1.3 + HSTS preload", "ok"], ["Content-Security-Policy & security headers", "ok"], ["Passkeys + mandatory 2-step for staff", "ok"], ["Role-based access (least privilege)", "ok"], ["Card data never touches our servers (PCI via provider)", "ok"], ["Bot protection & rate-limited logins", "ok"], ["Encrypted nightly backups · 30-day retention", "ok"], ["Dependency & vulnerability scanning", "ok"], ["Staff security training · annual", "warn"]];
-  const perms = [["View inventory", 1, 1, 1, 0], ["Edit prices", 1, 1, 0, 0], ["Approve payouts", 1, 0, 0, 0], ["Export client data", 1, 0, 0, 0], ["Own items & earnings", 1, 1, 0, 1]];
+  const checks = [["Secure connection on every page (the padlock)", "ok"], ["Website blocks harmful code", "ok"], ["Face ID / fingerprint + 6-digit code for staff", "ok"], ["Staff see only what their job needs", "ok"], ["Card numbers never stored on your website", "ok"], ["Blocks bots and password guessing", "ok"], ["Automatic backup every night", "ok"], ["Software kept up to date automatically", "ok"], ["Staff security refresher (once a year)", "warn"]];
+  const perms = [["View inventory", 1, 1, 1, 0], ["Edit prices", 1, 1, 0, 0], ["Approve payouts", 1, 0, 0, 0], ["Export client data", 1, 0, 0, 0], ["See own items & earnings", 1, 1, 0, 1]];
   return `<div class="dgrid"><div>
-    <div class="pnl rv"><div class="score"><b data-count="96">0</b><div><div class="eyebrow">Security score</div><div class="dim" style="font-size:13px;margin-top:6px">Based on OWASP ASVS & PCI DSS guidance · 1 recommendation</div></div></div>
-      ${checks.map(([t, s]) => `<div class="sec-row"><span>${t}</span><span class="pill ${s}"><i></i>${s === "ok" ? "Active" : "Due Jan 15"}</span></div>`).join("")}</div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Permissions</h3></div><div class="scroll-x"><table class="perm"><thead><tr><th>Capability</th><th>Owner</th><th>Manager</th><th>Staff</th><th>Consignor</th></tr></thead><tbody>
+    <div class="pnl rv"><div class="score"><b data-count="96">0</b><div><div class="eyebrow">Security score</div><div class="dim" style="font-size:13px;margin-top:6px">Based on industry security standards · 1 thing to do</div></div></div>
+      ${checks.map(([t, s]) => `<div class="sec-row"><span>${t}</span><span class="pill ${s}"><i></i>${s === "ok" ? "On" : "Due Jan 15"}</span></div>`).join("")}</div>
+    <div class="pnl rv"><div class="pnl-h"><h3>Who can do what</h3></div><div class="scroll-x"><table class="perm"><thead><tr><th>Action</th><th>Owner</th><th>Manager</th><th>Staff</th><th>Seller</th></tr></thead><tbody>
       ${perms.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td class="${v ? "y" : "n"}">${v ? "●" : "—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
   </div><div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Active sessions</h3></div><div id="sessions">
+    <div class="pnl rv"><div class="pnl-h"><h3>Signed-in devices</h3></div><div id="sessions">
       <div class="sec-row"><span>This device · Chrome<small class="dim" style="display:block;font-size:12px">Metro Detroit · now</small></span><span class="pill ok">Current</span></div>
-      <div class="sec-row"><span>iPhone · Safari<small class="dim" style="display:block;font-size:12px">Metro Detroit · 2h ago</small></span><button class="btn line sm" data-revoke>Revoke</button></div>
-      <div class="sec-row"><span>Register iPad<small class="dim" style="display:block;font-size:12px">Boutique · 5m ago</small></span><button class="btn line sm" data-revoke>Revoke</button></div></div></div>
-    <div class="pnl rv"><div class="pnl-h"><h3>Audit log</h3><span class="pill mute">Tamper-evident</span></div><div class="feed">
-      <div><span class="ic">✓</span><span>Christina signed in · passkey + 2FA<small>Today 9:02 AM</small></span></div>
+      <div class="sec-row"><span>iPhone · Safari<small class="dim" style="display:block;font-size:12px">Metro Detroit · 2h ago</small></span><button class="btn line sm" data-revoke>Sign out</button></div>
+      <div class="sec-row"><span>Register iPad<small class="dim" style="display:block;font-size:12px">Store · 5m ago</small></span><button class="btn line sm" data-revoke>Sign out</button></div></div></div>
+    <div class="pnl rv"><div class="pnl-h"><h3>Activity history</h3><span class="pill mute">Can't be edited</span></div><div class="feed">
+      <div><span class="ic">✓</span><span>Christina signed in · Face ID + code<small>Today 9:02 AM</small></span></div>
       <div><span class="ic">$</span><span>Price changed: Ferragamo belt $310 → $245 (Maria)<small>Yesterday 4:41 PM</small></span></div>
-      <div><span class="ic" style="color:#e8a46a;background:rgba(193,122,58,.14)">!</span><span>Blocked: 14 failed logins from unknown IP<small>Dec 3 · auto-locked 15 min</small></span></div>
-      <div><span class="ic">⇩</span><span>Payout batch approved by Owner<small>Dec 1</small></span></div></div></div>
+      <div><span class="ic" style="color:#e8a46a;background:rgba(193,122,58,.14)">!</span><span>Blocked 14 wrong-password attempts from an unknown device<small>Dec 3 · locked for 15 min</small></span></div>
+      <div><span class="ic">⇩</span><span>Seller payouts approved by Christina<small>Dec 1</small></span></div></div></div>
   </div></div>`;
 }
 
@@ -570,7 +570,7 @@ function renderBag() {
   const items = bag.map(byId).filter(Boolean), total = items.reduce((s, i) => s + i.price, 0);
   drawer.innerHTML = `<header><h3>Your bag <span class="muted" style="font:400 16px var(--sans)">(${items.length})</span></h3><button class="x" data-close aria-label="Close">✕</button></header>
   <div class="body">${items.length ? items.map(i => `<div class="line-item"><span class="th">${art(i)}</span><div><div class="brand" style="font:700 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)">${esc(i.brand)}</div><div style="font:500 18px/1.2 var(--serif);margin:4px 0">${esc(i.name)}</div><button class="link" style="font-size:10px" data-remove="${i.id}">Remove</button></div><b>${money(i.price)}</b></div>`).join("") : `<div class="empty"><p>Your bag is empty.</p><a class="btn dark sm" href="#/shop?f=new" data-close>Explore new in</a></div>`}</div>
-  ${items.length ? `<footer><div class="row"><span>Subtotal</span><span>${money(total)}</span></div><div class="row muted"><span>Boutique pickup</span><span>Complimentary</span></div><div class="row total"><span>Total</span><span>${money(total)}</span></div>
+  ${items.length ? `<footer><div class="row"><span>Subtotal</span><span>${money(total)}</span></div><div class="row muted"><span>Store pickup</span><span>Free</span></div><div class="row total"><span>Total</span><span>${money(total)}</span></div>
   <button class="apple" data-checkout aria-label="Pay with Apple Pay"> Pay</button><button class="btn dark block" data-checkout>Secure checkout</button>
   <p class="muted" style="font-size:12px;text-align:center;margin:0">🔒 Encrypted checkout · Authenticity guaranteed · Pay in 4</p></footer>` : ""}`;
 }
@@ -584,7 +584,7 @@ function renderCheckout() {
   const bar = `<div class="steps-co">${[1, 2, 3].map(k => `<i class="${k <= co.step ? "on" : ""}"></i>`).join("")}</div>`;
   if (co.step === 1) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box" style="text-align:left">${bar}<div class="eyebrow" style="color:var(--champ-3)">Step 1 of 3</div><h3>Delivery</h3>
     <form class="f-light" data-form="co1" style="margin-top:20px"><input required type="email" placeholder="Email for receipt" autocomplete="email" data-autofocus maxlength="120"><input required type="tel" placeholder="Mobile for updates" autocomplete="tel" maxlength="20">
-    <label class="choice"><input type="radio" name="ship" value="pickup" ${co.ship === "pickup" ? "checked" : ""}><span><b>Boutique pickup</b><br><span class="muted" style="font-size:13px">Ready in 2 hours · complimentary</span></span></label>
+    <label class="choice"><input type="radio" name="ship" value="pickup" ${co.ship === "pickup" ? "checked" : ""}><span><b>Store pickup</b><br><span class="muted" style="font-size:13px">Ready in 2 hours · free</span></span></label>
     <label class="choice"><input type="radio" name="ship" value="ship" ${co.ship === "ship" ? "checked" : ""}><span><b>Insured shipping</b><br><span class="muted" style="font-size:13px">2–3 days · signature required · $25</span></span></label>
     <button class="btn dark block">Continue to payment</button></form></div>`;
   if (co.step === 2) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box" style="text-align:left">${bar}<div class="eyebrow" style="color:var(--champ-3)">Step 2 of 3</div><h3>Payment</h3>
@@ -603,7 +603,7 @@ function quickView(id) {
   modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="qv">${art(i)}<div class="c"><div class="eyebrow" style="color:var(--champ-3)">${esc(i.brand)}</div><h3 style="font:400 36px/1.05 var(--display);margin:12px 0 16px">${esc(i.name)}</h3>
     <div style="font:400 26px var(--display)">${money(i.price)}</div><p class="muted" style="font-size:13.5px">Condition: ${esc(i.cond)} · Certificate CC-2026-${esc(i.id)}</p>
     <div class="buy" style="margin-top:24px"><button class="btn dark" data-add="${i.id}" data-autofocus>Add to bag</button><a class="btn ghost" href="#/item/${i.id}" data-close>Full details</a></div>
-    <p class="muted" style="font-size:13px;margin-top:20px">♡ ${saves(i)} clients saved this · In the boutique now</p></div></div>`;
+    <p class="muted" style="font-size:13px;margin-top:20px">♡ ${saves(i)} shoppers saved this · In the store now</p></div></div>`;
   openLayer(modal);
 }
 
@@ -612,15 +612,15 @@ let authRole = null;
 function authModal(role, step = 1) {
   authRole = role; const who = role === "admin" ? ADMIN : CONSIGNOR;
   modal.className = "modal narrow";
-  if (step === 1) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box"><div class="eyebrow" style="color:var(--champ-3)">${role === "admin" ? "Atelier admin" : "Consignor portal"}</div><h3>Sign in securely</h3><p class="muted" style="font-size:14px">No passwords to remember or steal.</p>
+  if (step === 1) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box"><div class="eyebrow" style="color:var(--champ-3)">${role === "admin" ? "Store owner" : "Seller account"}</div><h3>Sign in securely</h3><p class="muted" style="font-size:14px">Use Face ID or your fingerprint — no password needed.</p>
     <div class="passkey" id="pk"><svg viewBox="0 0 48 48"><path d="M24 6c-8 0-14 6-14 14v4M38 20c0-8-6-14-14-14M16 42c-2-4-3-9-3-14a11 11 0 0 1 22 0c0 3 0 6-1 9M24 22v6c0 5-1 9-3 13M30 28c0 4-1 9-2 12M18 30c0 3-1 6-2 8"/></svg></div>
-    <form class="f-light" data-form="auth1"><input type="email" value="${who.email}" aria-label="Email" autocomplete="username webauthn" maxlength="120"><button class="btn dark block" data-autofocus>Continue with passkey</button></form>
+    <form class="f-light" data-form="auth1"><input type="email" value="${who.email}" aria-label="Email" autocomplete="username webauthn" maxlength="120"><button class="btn dark block" data-autofocus>Sign in with Face ID</button></form>
     <button class="link" style="margin-top:18px;font-size:10px" data-maglink>Email me a one-time sign-in link</button>
-    <p class="auth-note">🔒 Passkeys · rate-limited · auto sign-out after 30 min</p></div>`;
-  if (step === 2) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box"><div class="eyebrow" style="color:var(--champ-3)">Step 2 of 2 · required for staff</div><h3>Two-step verification</h3><p class="muted" style="font-size:14px">Enter the 6-digit code from your authenticator app.</p>
+    <p class="auth-note">🔒 No passwords · signs you out after 30 min away</p></div>`;
+  if (step === 2) modal.innerHTML = `<button class="x" data-close aria-label="Close">✕</button><div class="auth-box"><div class="eyebrow" style="color:var(--champ-3)">Step 2 of 2 · extra security for staff</div><h3>Enter your code</h3><p class="muted" style="font-size:14px">Type the 6-digit code shown on your phone.</p>
     <form data-form="otp"><div class="otp">${[...Array(6)].map((_, k) => `<input inputmode="numeric" maxlength="1" aria-label="Digit ${k + 1}" ${k ? "" : "data-autofocus"} autocomplete="${k ? "off" : "one-time-code"}">`).join("")}</div>
     <button class="btn dark block">Verify</button></form><button class="link" style="margin-top:18px;font-size:10px" data-otpfill>Autofill demo code</button>
-    <p class="auth-note">New device detected · owner will be notified</p></div>`;
+    <p class="auth-note">New device · Christina will get an alert</p></div>`;
   if (!modal.classList.contains("on")) openLayer(modal);
 }
 async function passkey() {
@@ -631,7 +631,7 @@ async function passkey() {
 }
 function grant(role) {
   sess.set("auth_" + role, {exp: Date.now() + 30 * 60e3});
-  closeLayers(); toast(role === "admin" ? "Verified · welcome back, Christina" : "Signed in with passkey"); go("#/" + role, true);
+  closeLayers(); toast(role === "admin" ? "Verified · welcome back, Christina" : "Signed in securely"); go("#/" + role, true);
 }
 
 /* ---------- toast ---------- */
@@ -662,21 +662,21 @@ function answer(raw) {
   const brand = BRANDS.find(b => q.includes(b.toLowerCase().split(" ")[0].normalize("NFD").replace(/[̀-ͯ]/g, "")) || q.includes(b.toLowerCase()));
   const under = q.match(/(?:under|below|less than)\s*\$?\s*([\d,]+)\s*(k)?/);
   if (under) { const lim = +under[1].replace(/,/g, "") * (under[2] ? 1000 : 1); const l = ITEMS.filter(i => i.price <= lim).sort((a, b) => b.price - a.price).slice(0, 3); return botSay(l.length ? `Here are my favorite pieces under ${money(lim)}:${l.map(mini).join("")}` : `Nothing under ${money(lim)} right now — want me to set an alert?`, ["Set an alert", "Show me Hermès"]); }
-  if (brand) { const l = ITEMS.filter(i => i.brand === brand).slice(0, 3); return botSay(`We have ${l.length} ${esc(brand)} pieces online right now (and more in the boutique):${l.map(mini).join("")}`, ["Book a private viewing", "Is everything authentic?"]); }
-  if (/consign|sell|split|earn/.test(q)) return botSay(`Consigning is simple: submit photos, drop off, we sell, you get paid within 2 days of the sale — 60% on pieces over $500. <a class="link" href="#/consign" style="font-size:10px;margin-top:8px">Start consigning →</a>`, ["Earnings calculator", "What do you accept?"]);
+  if (brand) { const l = ITEMS.filter(i => i.brand === brand).slice(0, 3); return botSay(`We have ${l.length} ${esc(brand)} pieces online right now (and more in the store):${l.map(mini).join("")}`, ["Book a visit", "Is everything authentic?"]); }
+  if (/consign|sell|split|earn/.test(q)) return botSay(`Consigning is simple: submit photos, drop off, we sell, you get paid within 2 days of the sale — 60% on pieces over $500. <a class="link" href="#/consign" style="font-size:10px;margin-top:8px">Start selling →</a>`, ["Earnings calculator", "What do you accept?"]);
   if (/calculator/.test(q)) { go("#/consign"); return botSay("Opening the earnings calculator for you ✦"); }
-  if (/accept/.test(q)) return botSay("Designer handbags, shoes, belts, scarves and small leather goods in excellent to good condition — authentic only.", ["How does consigning work?"]);
+  if (/accept/.test(q)) return botSay("Designer handbags, shoes, belts, scarves and small leather goods in excellent to good condition — authentic only.", ["How does selling work?"]);
   if (/authentic|real|fake|guarantee/.test(q)) return botSay("Every piece is inspected by hand, independently verified over $1,000, and ships with a certificate. If it's ever proven inauthentic, you get a full refund — for life.", ["Show me Chanel", "Bags under $1,500"]);
   if (/book|appoint|viewing|visit|private/.test(q)) return botSay(`I'd love to host you. <a class="link" href="#/appointments" style="font-size:10px;margin-top:8px">Choose a time →</a>`, ["What are your hours?"]);
-  if (/hour|open|where|address|located/.test(q)) return botSay("Mon–Fri 10–6, Sat 10–5, closed Sunday (sample hours). Call or text (248) 882-2833.", ["Book a private viewing"]);
-  if (/alert|notify/.test(q)) { setTimeout(() => go("#/"), 400); return botSay("Scroll to “First access” on the home page — add your designer and mobile, and we'll text you first."); }
+  if (/hour|open|where|address|located/.test(q)) return botSay("Mon–Fri 10–6, Sat 10–5, closed Sunday (sample hours). Call or text (248) 882-2833.", ["Book a visit"]);
+  if (/alert|notify/.test(q)) { setTimeout(() => go("#/"), 400); return botSay("Scroll to “New arrival alerts” on the home page — add your designer and mobile, and we'll text you first."); }
   if (/hello|hi|hey/.test(q)) return botSay("Hello! What are you hunting for today?", ["Show me Hermès", "Bags under $1,500"]);
-  return botSay("Great question — I'll have Christina follow up personally. Meanwhile, I can search the collection, explain consigning, or book a viewing.", ["Show me Hermès", "How does consigning work?", "Book a private viewing"]);
+  return botSay("Great question — I'll have Christina follow up personally. Meanwhile, I can search the collection, explain how selling works, or book a visit.", ["Show me Hermès", "How does selling work?", "Book a visit"]);
 }
 function userSay(text) { const m = document.createElement("div"); m.className = "msg me"; m.textContent = text; msgs.appendChild(m); answer(text); }
 function toggleChat(force) {
   const on = force ?? !chat.classList.contains("on"); chat.classList.toggle("on", on); $("#conciergeBtn").setAttribute("aria-expanded", on);
-  if (on && !chatStarted) { chatStarted = true; botSay("Welcome to Christina's ✦ I'm your concierge. I can find a piece, check prices, or book a private viewing.", ["Show me Hermès", "Bags under $1,500", "How does consigning work?", "Is everything authentic?"]); }
+  if (on && !chatStarted) { chatStarted = true; botSay("Hi! Welcome to Christina's ✦ I can help you find a piece, check prices, or book a visit.", ["Show me Hermès", "Bags under $1,500", "How does selling work?", "Is everything authentic?"]); }
   if (on) setTimeout(() => $("#chatIn").focus(), 300);
 }
 
@@ -818,7 +818,7 @@ function bind() {
   if (chart) {
     const vals = [2.1, 2.6, 2.2, 3.1, 2.9, 3.8, 4.4, 3.2, 3.6, 3.3, 4.1, 4.6, 3.9, 5.2, 4.8, 4.2, 4.9, 5.6, 5.1, 4.7, 5.9, 6.4, 5.5, 6.1, 6.8, 6.2, 7.1, 7.6, 6.9, 8.2];
     chart.addEventListener("pointermove", e => { const b = chart.getBoundingClientRect(), k = Math.round((e.clientX - b.left) / b.width * 29), x = k / 29 * 600, y = 200 - vals[k] / 9 * 200; $("#cx").setAttribute("x1", x); $("#cx").setAttribute("x2", x); $("#cx").setAttribute("opacity", .5); $("#cd").setAttribute("cx", x); $("#cd").setAttribute("cy", y); $("#cd").setAttribute("opacity", 1); const d = new Date(2026, 10, 5 + k); $("#tip").textContent = `${d.toLocaleDateString("en-US", {month: "short", day: "numeric"})} · ${money(vals[k] * 1000)}`; });
-    const live = $("#live"), ev = [["♡", "A client in Birmingham saved <b>Chanel Boy Bag</b>"], ["◷", "New reservation: <b>Hermès Picotin</b>"], ["✦", "Online order <b>#10484</b> · $1,350"], ["◎", "<b>38 people</b> are browsing the site"], ["✉", "Consignment submitted: <b>Hermès Birkin 30</b>"]];
+    const live = $("#live"), ev = [["♡", "A client in Birmingham saved <b>Chanel Boy Bag</b>"], ["◷", "New reservation: <b>Hermès Picotin</b>"], ["✦", "Online order <b>#10484</b> · $1,350"], ["◎", "<b>38 people</b> are browsing the site"], ["✉", "New item from a seller: <b>Hermès Birkin 30</b>"]];
     let n = 0; later(() => { if (!document.body.contains(live)) return; const d = document.createElement("div"); const [ic, t] = ev[n++ % ev.length]; d.innerHTML = `<span class="ic">${ic}</span><span>${t}<small>just now</small></span>`; d.style.animation = "msg .6s var(--ease)"; live.prepend(d); [...live.children].slice(4).forEach(x => x.remove()); }, 4200);
   }
   observe();
@@ -881,15 +881,15 @@ document.addEventListener("click", e => {
   if (d.auth) { authModal(d.auth); return; }
   if (d.signout) { sess.del("auth_" + d.signout); toast("Signed out securely"); go("#/"); return; }
   if ("payout" in d) { toast("Payout requested · arrives by direct deposit in 1–2 business days"); confetti(); return; }
-  if (d.markdown) { const i = byId(d.markdown); if (i) { i.was = i.was || i.price; i.price = Math.round(i.price * .85); i.days = 0; toast(`${i.brand} now ${money(i.price)} · ${saves(i)} clients who saved it were notified`); go(location.hash, true); } return; }
+  if (d.markdown) { const i = byId(d.markdown); if (i) { i.was = i.was || i.price; i.price = Math.round(i.price * .85); i.days = 0; toast(`${i.brand} now ${money(i.price)} · ${saves(i)} shoppers who saved it were notified`); go(location.hash, true); } return; }
   if (d.tab) { adminTab = d.tab; $$(".tabs button").forEach(b => { b.classList.toggle("on", b === t); b.setAttribute("aria-selected", b === t); }); $("#tabpane").innerHTML = adminPane(); bind(); return; }
   if (d.view) { $$(".thumbs button").forEach(b => b.classList.toggle("on", b === t)); const i = byId($("#stage").dataset.id); $("#stage").firstElementChild.outerHTML = art(i, d.view); $("#lens").innerHTML = art(i, d.view); return; }
   if ("otpfill" in d) { const ins = $$(".otp input"); "482913".split("").forEach((n, k) => setTimeout(() => { ins[k].value = n; ins[k].focus(); if (k === 5) setTimeout(() => grant("admin"), 450); }, k * 120)); return; }
   if ("maglink" in d) { toast("One-time link sent · expires in 10 minutes"); return; }
   if ("ai" in d) { const f = t.closest("form"), b = f.brand.value, n = f.name.value || "piece", out = $("#desc"), txt = `${b} ${n}, in ${f.cond.value.toLowerCase()} condition. Hand-inspected and authenticated by Christina's, with a certificate of authenticity. Corners, hardware and interior photographed in detail — a timeless addition to any collection.`; out.value = ""; let k = 0; const iv = setInterval(() => { out.value = txt.slice(0, k += 3); if (k >= txt.length) clearInterval(iv); }, 16); return; }
   if ("notify" in d) { toast("12 clients texted about the new Hermès Kelly"); t.disabled = true; t.textContent = "Sent ✓"; return; }
-  if (d.approve || d.decline) { const row = t.closest("[data-sub]"); row.style.transition = ".5s"; row.style.opacity = 0; setTimeout(() => row.remove(), 500); toast(d.approve ? "Approved · drop-off link sent to consignor" : "Declined politely · consignor notified"); return; }
-  if ("revoke" in d) { const r = t.closest(".sec-row"); r.style.opacity = .35; t.outerHTML = `<span class="pill warn">Revoked</span>`; toast("Session revoked · device signed out everywhere"); return; }
+  if (d.approve || d.decline) { const row = t.closest("[data-sub]"); row.style.transition = ".5s"; row.style.opacity = 0; setTimeout(() => row.remove(), 500); toast(d.approve ? "Approved · drop-off link sent to the seller" : "Declined politely · seller notified"); return; }
+  if ("revoke" in d) { const r = t.closest(".sec-row"); r.style.opacity = .35; t.outerHTML = `<span class="pill warn">Signed out</span>`; toast("That device has been signed out"); return; }
   if (d.chip) { userSay(d.chip); return; }
 });
 document.addEventListener("submit", e => {
@@ -906,7 +906,7 @@ document.addEventListener("submit", e => {
     const fd = new FormData(f), price = Math.min(+fd.get("price"), 500000), cons = String(fd.get("cons")).replace(/\D/g, "").slice(0, 6);
     const n = {id: `${cons}-${100 + (hash(String(Date.now())) % 900)}`, brand: String(fd.get("brand")), name: String(fd.get("name")).slice(0, 80), cat: ["heel", "boot"].includes(fd.get("type")) ? "Shoes" : "Handbags", type: String(fd.get("type")), mat: fd.get("type") === "flap" ? "quilt" : undefined, color: /^#[0-9a-f]{6}$/i.test(fd.get("color")) ? fd.get("color") : "#1b1b1b", hw: "gold", price, cond: String(fd.get("cond")), days: 0};
     ITEMS.unshift(n); added.unshift(n); added = added.slice(0, 12); store.set("added", added);
-    toast("Published · live in the boutique system and on the website"); confetti(); f.reset(); return;
+    toast("Published · now in your store system and on the website"); confetti(); f.reset(); return;
   }
 });
 $("#chatForm").addEventListener("submit", e => { e.preventDefault(); const v = $("#chatIn").value.trim().slice(0, 200); if (!v) return; $("#chatIn").value = ""; userSay(v); });

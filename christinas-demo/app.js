@@ -2,6 +2,7 @@
    All data is SAMPLE data. Nothing leaves the browser. */
 (() => {
 "use strict";
+const FX = window.CCFX || {sfx() {}, fly: () => Promise.resolve(), burst() {}, buzz() {}, gate: f => f()};
 
 /* ============================ DATA ============================ */
 const ITEMS_BASE = [
@@ -253,7 +254,7 @@ function vHome() {
   </section>
 
   <section class="spot">
-    <div class="clip" style="position:relative">${art(spot, "main", true)}</div>
+    <div class="clip" style="position:relative;overflow:hidden">${art(spot, "main", true)}</div>
     <div class="copy">
       <div class="eyebrow rv">Featured piece</div>
       ${splitTitle("h2", "title", `${esc(spot.brand)} <em>${esc(spot.name.split(" in ")[0])}</em>`)}
@@ -630,6 +631,7 @@ async function passkey() {
   grant("portal");
 }
 function grant(role) {
+  FX.sfx("success");
   sess.set("auth_" + role, {exp: Date.now() + 30 * 60e3});
   closeLayers(); toast(role === "admin" ? "Verified · welcome back, Christina" : "Signed in securely"); go("#/" + role, true);
 }
@@ -639,6 +641,7 @@ function toast(msg) { const t = $("#toast"); t.innerHTML = `<i>✦</i>${esc(msg)
 
 /* ---------- confetti ---------- */
 function confetti() {
+  FX.sfx("success");
   if (reduced) return;
   const c = $("#confetti"), x = c.getContext("2d"), dpr = Math.min(devicePixelRatio, 2);
   c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.scale(dpr, dpr);
@@ -653,7 +656,7 @@ const chat = $("#chat"), msgs = $("#msgs");
 let chatStarted = false;
 function botSay(html, chips) {
   const t = document.createElement("div"); t.className = "msg bot typing"; t.innerHTML = "<i></i><i></i><i></i>"; msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
-  setTimeout(() => { t.className = "msg bot"; t.innerHTML = html; msgs.scrollTop = msgs.scrollHeight; setChips(chips); }, reduced ? 50 : 750);
+  setTimeout(() => { FX.sfx("pop"); t.className = "msg bot"; t.innerHTML = html; msgs.scrollTop = msgs.scrollHeight; setChips(chips); }, reduced ? 50 : 750);
 }
 function setChips(list) { $("#chips").innerHTML = (list || []).map(c => `<button data-chip="${esc(c)}">${esc(c)}</button>`).join(""); }
 const mini = i => `<a class="mini" href="#/item/${i.id}"><span class="th">${art(i)}</span><span><b style="font-weight:600;font-size:13px">${esc(i.brand)}</b><br><span style="font-size:12.5px">${esc(i.name)} · ${money(i.price)}</span></span></a>`;
@@ -848,9 +851,18 @@ function render() {
 }
 let soft = false;
 function go(href, quiet) { soft = !!quiet; if (location.hash === href) render(); else location.hash = href; }
+let morphFrom = null;
+document.addEventListener("click", e => { const f = e.target.closest(".pcard .frame,.mini"); morphFrom = f && f.classList.contains("frame") ? f : null; }, true);
 async function route() {
   if (first || reduced || soft) { soft = false; render(); if (!first) scrollTo(0, 0); return; }
   if (busy) return; busy = true;
+  const toItem = location.hash.startsWith("#/item/");
+  if (toItem && morphFrom && document.startViewTransition && document.body.contains(morphFrom)) {
+    FX.sfx("whoosh"); morphFrom.style.viewTransitionName = "piece";
+    const vt = document.startViewTransition(() => { morphFrom = null; closeLayers(); render(); scrollTo(0, 0); const st = $("#stage"); if (st) st.style.viewTransitionName = "piece"; });
+    try { await vt.finished; } catch {} const st = $("#stage"); if (st) st.style.viewTransitionName = ""; busy = false; return;
+  }
+  morphFrom = null; FX.sfx("whoosh");
   const c = $("#curtain"); c.className = "curtain in"; await sleep(560);
   closeLayers(); render(); scrollTo(0, 0);
   c.className = "curtain out"; await sleep(650); c.className = "curtain"; busy = false;
@@ -862,8 +874,8 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-wish],[data-add],[data-reserve],[data-remove],[data-checkout],[data-close],[data-quick],[data-role],[data-role-link],[data-rail],[data-filters],[data-q],[data-day],[data-slot],[data-book],[data-auth],[data-signout],[data-payout],[data-markdown],[data-tab],[data-view],[data-pay],[data-otpfill],[data-maglink],[data-ai],[data-notify],[data-approve],[data-decline],[data-revoke],[data-chip]");
   if (!t) return;
   const d = t.dataset;
-  if (d.wish) { e.preventDefault(); wish.has(d.wish) ? wish.delete(d.wish) : wish.add(d.wish); store.set("wish", [...wish]); counts(); const on = wish.has(d.wish); $$(`[data-wish="${d.wish}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (!b.classList.contains("wish")) b.textContent = on ? "♥ In your wishlist" : "♡ Add to wishlist"; }); toast(on ? "Saved — we'll tell you if the price drops" : "Removed from wishlist"); return; }
-  if (d.add) { if (!bag.includes(d.add)) bag.push(d.add); store.set("bag", bag); counts(); closeLayers(); renderBag(); setTimeout(() => openLayer(drawer), 120); return; }
+  if (d.wish) { e.preventDefault(); wish.has(d.wish) ? wish.delete(d.wish) : wish.add(d.wish); store.set("wish", [...wish]); counts(); const on = wish.has(d.wish); $$(`[data-wish="${d.wish}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); if (!b.classList.contains("wish")) b.textContent = on ? "♥ In your wishlist" : "♡ Add to wishlist"; }); if (on) { FX.burst(t); FX.sfx("heart"); FX.buzz(10); } toast(on ? "Saved — we'll tell you if the price drops" : "Removed from wishlist"); return; }
+  if (d.add) { const src = t.closest(".qv")?.querySelector(".art") || $("#stage .art") || $(`.pcard .frame[href="#/item/${d.add}"] .art`); if (!bag.includes(d.add)) bag.push(d.add); store.set("bag", bag); FX.sfx("chime"); FX.buzz(12); const go2 = () => { counts(); renderBag(); openLayer(drawer); }; if (src) { const p = FX.fly(src, $("#bagbtn")); closeLayers(); p.then(() => setTimeout(go2, 150)); } else { closeLayers(); go2(); } return; }
   if (d.reserve) { toast("Reserved for 48 hours · we've texted you a confirmation"); return; }
   if (d.remove) { bag = bag.filter(x => x !== d.remove); store.set("bag", bag); counts(); renderBag(); return; }
   if ("checkout" in d) { drawer.classList.remove("on"); co = {step: 1, ship: "pickup"}; renderCheckout(); openLayer(modal); return; }
@@ -927,6 +939,6 @@ const loader = $("#loader"), pct = $("#pct");
 if (reduced) { loader.remove(); document.body.classList.remove("locked", "booting"); }
 else {
   const t0 = performance.now();
-  (function f(t) { const p = Math.min((t - t0) / 1500, 1); pct.textContent = Math.round(p * 100); if (p < 1) requestAnimationFrame(f); else { loader.classList.add("done"); document.body.classList.remove("locked", "booting"); setTimeout(() => loader.remove(), 1200); } })(t0);
+  (function f(t) { const p = Math.min((t - t0) / 1500, 1); pct.textContent = Math.round(p * 100); if (p < 1) requestAnimationFrame(f); else FX.gate(() => { loader.classList.add("done"); document.body.classList.remove("locked", "booting"); setTimeout(() => loader.remove(), 1200); }); })(t0);
 }
 })();
